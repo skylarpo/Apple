@@ -12,3 +12,7 @@
 目前 tracking 為 false，沒有送出造訪資料。若日後啟用，在 Vercel 連接 Upstash Redis，配置 UPSTASH_REDIS_REST_URL、UPSTASH_REDIS_REST_TOKEN 或 KV_REST_API_URL、KV_REST_API_TOKEN，在 index.html 將 tracking 改為 true 並重新部署包含 api/visits.mjs 的專案。金鑰只放在伺服器端。
 
 每次頁面載入算一次造訪，以本機隨機 ID 的 HMAC 區分瀏覽器。平均秒數計算分頁可見時間，每 15 秒與離開時回報。日期以首次請求的台北日期為準，顯示最近 30 個有紀錄的日期。這是示範計數器，無法排除機器訪問或辨識跨裝置的同一使用者。
+
+## English edition
+
+[Campus Explorer](en.html) opens directly in English. The 12 campus areas and product pairings are illustrative. External product links open Apple Taiwan in Traditional Chinese.

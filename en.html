@@ -1,0 +1,2738 @@
+<!doctype html>
+<html lang="en">
+  <meta charset="utf-8" /><meta
+    name="viewport"
+    content="width=device-width,initial-scale=1"
+  /><title>Apple Park | Interactive Campus Tour</title
+  ><meta property="og:image" content="/preview-en.png" /><link
+    rel="icon"
+    href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2080%2080%22%3E%3Crect%20width%3D%2280%22%20height%3D%2280%22%20rx%3D%2223%22%20fill%3D%22%23c7ebed%22%2F%3E%3Cellipse%20cx%3D%2240%22%20cy%3D%2253%22%20rx%3D%2239%22%20ry%3D%2223%22%20fill%3D%22%2382bb64%22%2F%3E%3Cellipse%20cx%3D%2240%22%20cy%3D%2243%22%20rx%3D%2230%22%20ry%3D%2217%22%20fill%3D%22none%22%20stroke%3D%22%23296573%22%20stroke-width%3D%2212%22%2F%3E%3Cellipse%20cx%3D%2240%22%20cy%3D%2239%22%20rx%3D%2230%22%20ry%3D%2217%22%20fill%3D%22none%22%20stroke%3D%22white%22%20stroke-width%3D%2212%22%2F%3E%3Cellipse%20cx%3D%2240%22%20cy%3D%2235%22%20rx%3D%2230%22%20ry%3D%2217%22%20fill%3D%22none%22%20stroke%3D%22%23345b71%22%20stroke-width%3D%227%22%2F%3E%3Cellipse%20cx%3D%2240%22%20cy%3D%2235%22%20rx%3D%2230%22%20ry%3D%2217%22%20fill%3D%22none%22%20stroke%3D%22%2396c7db%22%20stroke-width%3D%225%22%20stroke-dasharray%3D%225%202%22%2F%3E%3Cellipse%20cx%3D%2240%22%20cy%3D%2237%22%20rx%3D%2218%22%20ry%3D%228%22%20fill%3D%22%2389bf62%22%2F%3E%3Cellipse%20cx%3D%2240%22%20cy%3D%2239%22%20rx%3D%229%22%20ry%3D%224%22%20fill%3D%22%2358bdc8%22%2F%3E%3Cg%20fill%3D%22%23388561%22%3E%3Ccircle%20cx%3D%2215%22%20cy%3D%2255%22%20r%3D%227%22%2F%3E%3Ccircle%20cx%3D%2264%22%20cy%3D%2258%22%20r%3D%228%22%2F%3E%3Ccircle%20cx%3D%2226%22%20cy%3D%2263%22%20r%3D%225%22%2F%3E%3C%2Fg%3E%3Ccircle%20fill%3D%22%23ffca58%22%20cx%3D%2261%22%20cy%3D%2210%22%20r%3D%226%22%2F%3E%3C%2Fsvg%3E"
+  />
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      margin: 0;
+      background: radial-gradient(#fffdf9, #edddcf);
+      overflow: hidden;
+      color: #282825;
+      font:
+        15px "Noto Sans TC",
+        "PingFang TC",
+        "Microsoft JhengHei",
+        sans-serif;
+    }
+    button,
+    input,
+    select,
+    summary {
+      font: inherit;
+      color: inherit;
+      cursor: pointer;
+      border: none;
+      border-radius: 9px;
+      background: transparent;
+      min-height: 44px;
+      padding: 8px;
+      font-weight: 650;
+    }
+    button:hover,
+    summary:hover {
+      background: #fcea8b;
+    }
+    button:active,
+    .on {
+      background: #252827 !important;
+      color: white !important;
+    }
+    :focus-visible {
+      outline: 3px solid #db6144;
+    }
+    #load {
+      position: fixed;
+      inset: 0;
+      background: #fff8ef;
+      display: grid;
+      place-content: center;
+      font-size: 24px;
+      z-index: 99;
+    }
+    .tag {
+      min-height: 27px;
+      font-size: 13px;
+      padding: 4px 11px;
+      border-radius: 99px;
+      background: #fffaf0;
+      box-shadow: 0 2px 8px #4a2a1426;
+      white-space: nowrap;
+    }
+    .tag b,
+    em {
+      color: #cb542c;
+      font: 700 11px monospace;
+    }
+  </style>
+  <div id="load"><strong>APPLE PARK</strong>Building the campus…</div>
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+      }
+    }
+  </script>
+  <script type="module">
+    const en = true,
+      tr = (s) => s.split("|")[+en] || s.split("|")[0];
+    const DATA = {
+      city: "Orchard",
+      islands: [
+        {
+          q: 0,
+          r: -2,
+          title: "Services",
+          i: 0,
+          items: [
+            {
+              id: "0-0",
+              name: "iCloud+",
+              model: "cloud",
+              desc: "I keep photos and files in sync across devices.",
+              facts: ["Storage", "Privacy"],
+              url: "https://www.apple.com/tw/icloud/",
+            },
+            {
+              id: "0-1",
+              name: "Apple Pay",
+              model: "wallet",
+              desc: "I handle checkout in shops and online.",
+              facts: ["Contactless", "In-app"],
+              url: "https://www.apple.com/tw/apple-pay/",
+            },
+            {
+              id: "0-2",
+              name: "App Store",
+              model: "store",
+              desc: "I help you discover games and tools.",
+              facts: ["Discovery", "Downloads"],
+              url: "https://www.apple.com/tw/app-store/",
+            },
+          ],
+          zone: "North Orchard",
+        },
+        {
+          q: 1,
+          r: -2,
+          title: "Home",
+          i: 1,
+          items: [
+            {
+              id: "1-0",
+              name: "HomePod mini 2",
+              model: "mini",
+              desc: "I team up with speakers in other rooms to play music throughout your home.",
+              facts: ["Siri", "Multiroom"],
+              url: "https://www.apple.com/tw/homepod-mini/",
+            },
+            {
+              id: "1-1",
+              name: "HomePod",
+              model: "pod",
+              desc: "I fill your room with music and coordinate smart devices.",
+              facts: ["Gen 2", "Home hub"],
+              url: "https://www.apple.com/tw/homepod-2nd-generation/",
+            },
+            {
+              id: "1-2",
+              name: "Apple TV 4K",
+              model: "tv",
+              desc: "I bring movies to your TV with HomePod sound.",
+              facts: ["4K", "Home cinema"],
+              url: "https://www.apple.com/tw/apple-tv-4k/",
+            },
+            {
+              id: "1-3",
+              name: "Home app",
+              model: "home",
+              desc: "I put lighting, locks and climate controls together.",
+              facts: ["Lights", "Home keys"],
+              url: "https://www.apple.com/tw/home-app/",
+            },
+          ],
+          zone: "Café",
+        },
+        {
+          q: 2,
+          r: -2,
+          title: "Play",
+          i: 2,
+          items: [
+            {
+              id: "2-0",
+              name: "Apple Music",
+              model: "music",
+              desc: "I take playlists offline for your commute.",
+              facts: ["Spatial audio", "Offline"],
+              url: "https://www.apple.com/tw/apple-music/",
+            },
+            {
+              id: "2-1",
+              name: "Apple TV",
+              model: "film",
+              desc: "I stream original series and films.",
+              facts: ["Series", "Films"],
+              url: "https://www.apple.com/tw/apple-tv/",
+            },
+            {
+              id: "2-2",
+              name: "Apple Arcade",
+              model: "game",
+              desc: "I offer games without ad breaks.",
+              facts: ["0 ads", "0 in-app purchases"],
+              url: "https://www.apple.com/tw/apple-arcade/",
+            },
+            {
+              id: "2-3",
+              name: "Apple Fitness+",
+              model: "fitness",
+              desc: "I guide workouts and meditation.",
+              facts: ["Strength", "Meditation"],
+              url: "https://www.apple.com/tw/apple-fitness-plus/",
+            },
+            {
+              id: "2-4",
+              name: "Apple Books",
+              model: "book",
+              desc: "I keep your reading progress on a portable bookshelf.",
+              facts: ["Reading", "Library"],
+              url: "https://www.apple.com/tw/apple-books/",
+            },
+            {
+              id: "2-5",
+              name: "Apple Podcasts",
+              model: "mic",
+              desc: "I help you follow shows and discover new episodes.",
+              facts: ["Audio", "Video"],
+              url: "https://www.apple.com/tw/apple-podcasts/",
+            },
+          ],
+          zone: "Steve Jobs Theater",
+        },
+        {
+          q: -2,
+          r: 0,
+          title: "Accessories",
+          i: 3,
+          items: [
+            {
+              id: "3-0",
+              name: "AirTag",
+              model: "tag",
+              desc: "Attach me to your bag to locate it with Find My.",
+              facts: ["Find My", "Speaker"],
+              url: "https://www.apple.com/tw/airtag/",
+            },
+            {
+              id: "3-1",
+              name: "Apple Pencil Pro",
+              model: "pencil",
+              desc: "Squeeze me to bring up drawing tools.",
+              facts: ["Barrel roll", "Squeeze"],
+              url: "https://www.apple.com/tw/apple-pencil/",
+            },
+            {
+              id: "3-2",
+              name: "Apple Pencil (USB-C)",
+              model: "pen",
+              desc: "I help you sketch and annotate documents on iPad.",
+              facts: ["USB-C", "Tilt"],
+              url: "https://www.apple.com/tw/apple-pencil/",
+            },
+            {
+              id: "3-3",
+              name: "Apple Pencil (2nd gen)",
+              model: "pen",
+              desc: "Double-tap me to change drawing tools.",
+              facts: ["Gen 2", "Magnetic"],
+              url: "https://www.apple.com/tw/apple-pencil/",
+            },
+            {
+              id: "3-4",
+              name: "Apple Pencil (1st gen)",
+              model: "pen",
+              desc: "I respond to changes in drawing pressure.",
+              facts: ["Gen 1", "Pressure"],
+              url: "https://www.apple.com/tw/apple-pencil/",
+            },
+            {
+              id: "3-5",
+              name: "iPad keyboards",
+              model: "keyboard",
+              desc: "I support long typing sessions and protect your tablet.",
+              facts: ["Typing", "Protection"],
+              url: "https://www.apple.com/tw/ipad-keyboards/",
+            },
+          ],
+          zone: "Trailhead",
+        },
+        {
+          q: -1,
+          r: -1,
+          title: "Desktops",
+          i: 4,
+          items: [
+            {
+              id: "4-0",
+              name: "iMac",
+              model: "desktop",
+              desc: "I tuck the computer into a colorful display to save desk space.",
+              facts: ["24″", "4.5K"],
+              url: "https://www.apple.com/tw/imac/",
+            },
+            {
+              id: "4-1",
+              name: "Mac mini",
+              model: "box",
+              desc: "I fit beneath a monitor with ports on both sides.",
+              facts: ["M6", "M5 Pro"],
+              url: "https://www.apple.com/tw/mac-mini/",
+            },
+            {
+              id: "4-2",
+              name: "Mac Studio",
+              model: "studio",
+              desc: "I handle demanding studio projects with room for peripherals.",
+              facts: ["M5 Max", "M5 Ultra"],
+              url: "https://www.apple.com/tw/mac-studio/",
+            },
+          ],
+          zone: "West Studio",
+        },
+        {
+          q: 2,
+          r: -1,
+          title: "MacBook",
+          i: 5,
+          items: [
+            {
+              id: "5-0",
+              name: "MacBook Neo",
+              model: "laptop",
+              desc: "I bring a colorful aluminum design to your school bag.",
+              facts: ["13″", "Liquid Retina"],
+              url: "https://www.apple.com/tw/macbook-neo/",
+            },
+            {
+              id: "5-1",
+              name: "MacBook Air",
+              model: "laptop",
+              desc: "I travel lightly between libraries and cafés.",
+              facts: ["13″", "15″"],
+              url: "https://www.apple.com/tw/macbook-air/",
+            },
+            {
+              id: "5-2",
+              name: "MacBook Pro",
+              model: "laptop",
+              desc: "I take video editing and software development on the road.",
+              facts: ["14″", "16″"],
+              url: "https://www.apple.com/tw/macbook-pro/",
+            },
+          ],
+          zone: "East Studio",
+        },
+        {
+          q: 2,
+          r: 0,
+          title: "Displays",
+          i: 6,
+          items: [
+            {
+              id: "6-0",
+              name: "Apple Vision Pro",
+              model: "vision",
+              desc: "I place apps and movies in the space around you.",
+              facts: ["M5", "Dual Knit Band"],
+              url: "https://www.apple.com/tw/apple-vision-pro/",
+            },
+            {
+              id: "6-1",
+              name: "Studio Display",
+              model: "monitor",
+              desc: "I keep you framed during video calls.",
+              facts: ["27″", "5K"],
+              url: "https://www.apple.com/tw/studio-display/",
+            },
+            {
+              id: "6-2",
+              name: "Studio Display XDR",
+              model: "monitor",
+              desc: "I reveal detail in highlights and shadows for HDR editing.",
+              facts: ["27″", "5K"],
+              url: "https://www.apple.com/tw/studio-display-xdr/",
+            },
+          ],
+          zone: "Exhibition",
+        },
+        {
+          q: -2,
+          r: 1,
+          title: "AirPods",
+          i: 7,
+          items: [
+            {
+              id: "7-0",
+              name: "AirPods Max 2",
+              model: "max",
+              desc: "My ear cushions surround you with music.",
+              facts: ["5 colors", "ANC"],
+              url: "https://www.apple.com/tw/airpods-max/",
+            },
+            {
+              id: "7-1",
+              name: "AirPods 5",
+              model: "buds",
+              desc: "I bring voice control and noise cancellation to your day.",
+              facts: ["Siri", "ANC"],
+              url: "https://www.apple.com/tw/airpods-5/",
+            },
+            {
+              id: "7-2",
+              name: "AirPods Pro 3",
+              model: "probuds",
+              desc: "I track workout heart rate and reduce background noise.",
+              facts: ["Heart rate", "In-ear"],
+              url: "https://www.apple.com/tw/airpods-pro/",
+            },
+          ],
+          zone: "Woodland Walk",
+        },
+        {
+          q: -2,
+          r: 2,
+          title: "iPhone",
+          i: 8,
+          items: [
+            {
+              id: "8-0",
+              name: "iPhone Duo",
+              model: "duo",
+              desc: "Unfold me for a wider view of your photos.",
+              facts: ["A20 Pro", "48 MP"],
+              url: "https://www.apple.com/tw/iphone-duo/",
+            },
+            {
+              id: "8-1",
+              name: "iPhone 18 Pro",
+              model: "camera",
+              desc: "My main camera lets you adjust the aperture.",
+              facts: ["48 MP", "A20 Pro"],
+              url: "https://www.apple.com/tw/iphone-18-pro/",
+            },
+            {
+              id: "8-2",
+              name: "iPhone 18 Pro Max",
+              model: "camera",
+              desc: "My larger screen helps you review your shots.",
+              facts: ["48 MP", "A20 Pro"],
+              url: "https://www.apple.com/tw/iphone-18-pro/",
+            },
+            {
+              id: "8-3",
+              name: "iPhone Air",
+              model: "phone",
+              desc: "I pair a slim body with flexible selfie framing.",
+              facts: ["A19 Pro", "Center Stage"],
+              url: "https://www.apple.com/tw/iphone-air/",
+            },
+            {
+              id: "8-4",
+              name: "iPhone 17",
+              model: "phone",
+              desc: "I adapt my refresh rate to the action on screen.",
+              facts: ["6.3″", "ProMotion"],
+              url: "https://www.apple.com/tw/iphone-17/",
+            },
+            {
+              id: "8-5",
+              name: "iPhone 17e",
+              model: "phone",
+              desc: "I capture high-resolution photos with room for memories.",
+              facts: ["48 MP", "256 GB"],
+              url: "https://www.apple.com/tw/iphone-17e/",
+            },
+            {
+              id: "8-6",
+              name: "iPhone 16",
+              model: "phone",
+              desc: "I open the camera quickly with Camera Control.",
+              facts: ["A18", "48 MP"],
+              url: "https://www.apple.com/tw/iphone-16/specs/",
+            },
+          ],
+          zone: "Visitor Center",
+        },
+        {
+          q: 0,
+          r: 2,
+          title: "iPad",
+          i: 9,
+          items: [
+            {
+              id: "9-0",
+              name: "iPad Pro",
+              model: "pad",
+              desc: "I turn from drawing canvas to editing desk.",
+              facts: ["M5", "OLED"],
+              url: "https://www.apple.com/tw/ipad-pro/",
+            },
+            {
+              id: "9-1",
+              name: "iPad Air",
+              model: "pad",
+              desc: "I support pencil sketches and typed reports.",
+              facts: ["11″", "13″"],
+              url: "https://www.apple.com/tw/ipad-air/",
+            },
+            {
+              id: "9-2",
+              name: "iPad",
+              model: "pad",
+              desc: "I join classes, take notes and make video calls.",
+              facts: ["A16", "11″"],
+              url: "https://www.apple.com/tw/ipad-11/",
+            },
+            {
+              id: "9-3",
+              name: "iPad mini",
+              model: "pad",
+              desc: "I fit a vivid screen in one hand.",
+              facts: ["8.5″", "A20 Pro"],
+              url: "https://www.apple.com/tw/ipad-mini/",
+            },
+          ],
+          zone: "Plaza",
+        },
+        {
+          q: 1,
+          r: 1,
+          title: "Watch",
+          i: 10,
+          items: [
+            {
+              id: "10-0",
+              name: "Apple Watch Series 12",
+              model: "watch",
+              desc: "I put daily activity and notifications on your wrist.",
+              facts: ["Activity", "Alerts"],
+              url: "https://www.apple.com/tw/apple-watch-series-12/",
+            },
+            {
+              id: "10-1",
+              name: "Apple Watch Ultra 4",
+              model: "ultra",
+              desc: "I track your performance on long runs.",
+              facts: ["Running", "GPS"],
+              url: "https://www.apple.com/tw/apple-watch-ultra-4/",
+            },
+            {
+              id: "10-2",
+              name: "Apple Watch SE 3",
+              model: "watch",
+              desc: "I keep messages within reach during workouts.",
+              facts: ["Workouts", "Messages"],
+              url: "https://www.apple.com/tw/apple-watch-se-3/",
+            },
+            {
+              id: "10-3",
+              name: "Apple Watch Nike",
+              model: "watch",
+              desc: "I pair athletic bands and faces for your run.",
+              facts: ["Bands", "Faces"],
+              url: "https://www.apple.com/tw/apple-watch-nike/",
+            },
+            {
+              id: "10-4",
+              name: "Apple Watch Hermès",
+              model: "watch",
+              desc: "I pair distinctive straps with exclusive faces.",
+              facts: ["Series 12", "Ultra 4"],
+              url: "https://www.apple.com/tw/apple-watch-hermes/",
+            },
+          ],
+          zone: "Fitness Center",
+        },
+        {
+          q: -1,
+          r: 2,
+          title: "Studio",
+          i: 11,
+          items: [
+            {
+              id: "11-0",
+              name: "Apple Creator Studio",
+              model: "star",
+              desc: "I bring video, music and image tools into one subscription.",
+              facts: ["Video", "Music"],
+              url: "https://www.apple.com/tw/apple-creator-studio/",
+            },
+            {
+              id: "11-1",
+              name: "Final Cut Pro",
+              model: "film",
+              desc: "I turn separate clips into a story.",
+              facts: ["Editing", "Color"],
+              url: "https://www.apple.com/tw/final-cut-pro/",
+            },
+            {
+              id: "11-2",
+              name: "Logic Pro",
+              model: "music",
+              desc: "I record melodies and mix tracks.",
+              facts: ["Record", "Mix"],
+              url: "https://www.apple.com/tw/logic-pro/",
+            },
+            {
+              id: "11-3",
+              name: "Pixelmator Pro",
+              model: "brush",
+              desc: "I retouch photos and combine layers.",
+              facts: ["Retouch", "Layers"],
+              url: "https://www.apple.com/tw/pixelmator-pro/",
+            },
+          ],
+          zone: "Creative Lab",
+        },
+      ],
+      flows: [
+        [0, 8, "Photos"],
+        [1, 2, "Music"],
+        [3, 9, "Sketches"],
+        [4, 6, "Video"],
+        [5, 11, "Projects"],
+        [7, 8, "Sound"],
+        [8, 10, "Messages"],
+        [9, 11, "Art"],
+      ].map(([a, b, c], i) => ({
+        a,
+        b,
+        c: tr(c),
+        grade: tr("Island tour"),
+        level: ["thematic", "official", "pending"][i % 3],
+      })),
+      dayCycle: [
+        [0, "9-2"],
+        [360, "7-1 11-0"],
+        [480, "0-0 1-0 2-0"],
+        [660, "4-0 5-2"],
+        [840, "8-0 10-1 3-0"],
+        [1080, "6-0 7-3"],
+        [1260, "9-1 11-1"],
+      ],
+      keys: `0 1e2c58 3f4f80 b4c2ff 1.15 94a2d8 64566a 1.85 1 5a88b2
+300 26365f 4c5688 b8c4ff 1 96a4da 66586c 1.85 1 5c8ab4
+360 7f8fc4 f6c3a6 ffb48a 1.3 f3c6b5 6b5a5a 1.1 .55 8fb7c4
+450 a9d1ea fbe6d3 ffe2c4 2.4 eaf2f6 8a7a68 1.25 0 9fcfd6
+720 9fd0ec f4eee3 fff1de 2.9 eef6fa 8f8270 1.35 0 a9d8db
+960 a6cfe6 f8e7d2 ffe3c0 2.5 f1efe8 8a7a66 1.25 0 9fcbd2
+1065 8b8fc4 f7b98f ff9f6a 1.8 f6d2bc 7d6660 1.2 .3 93a9bd
+1140 5a5e9e d99aa6 ff9a7a 1.3 c0b2e0 655868 1.35 .75 6a7cab
+1260 22325f 445488 c0ccff 1.2 98a8dc 685a6e 1.9 1 5a88b2
+1440 1e2c58 3f4f80 b4c2ff 1.15 94a2d8 64566a 1.85 1 5a88b2`
+        .split("\n")
+        .map((x) => x.split(" ")),
+    };
+    for (let s of DATA.islands) {
+      s.zone = tr(s.zone);
+      s.title = tr(s.title);
+      for (let x of s.items) {
+        x.name = tr(x.name);
+        x.desc = tr(x.desc);
+        x.facts = x.facts.map(tr);
+      }
+    }
+    try {
+      const [
+        T,
+        { OrbitControls },
+        { CSS2DRenderer, CSS2DObject },
+        { RoundedBoxGeometry },
+        { SimplexNoise },
+        U,
+      ] = await Promise.all(
+        [
+          "three",
+          "controls/OrbitControls",
+          "renderers/CSS2DRenderer",
+          "geometries/RoundedBoxGeometry",
+          "math/SimplexNoise",
+          "utils/BufferGeometryUtils",
+        ].map((x) => import(x === "three" ? x : "three/addons/" + x + ".js")),
+      );
+      let seed = 888,
+        random = () => {
+          let t = (seed += 0x6d2b79f5);
+          t = Math.imul(t ^ (t >>> 15), t | 1);
+          t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+          return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+        };
+      const V = (...a) => new T.Vector3(...a),
+        C = (x) => new T.Color(x),
+        P = Math.PI,
+        { sin, cos } = Math,
+        I = DATA.islands,
+        F = DATA.flows,
+        S = new T.Scene(),
+        R = new T.WebGLRenderer({ antialias: true, alpha: true }),
+        L = new CSS2DRenderer(),
+        K = new T.PerspectiveCamera(32, 1, 0.3, 320),
+        O = new OrbitControls(K, R.domElement),
+        mobile = () => innerWidth <= 800,
+        $ = (id) => document.getElementById(id),
+        center = V(0, 0.65, 1.05),
+        motion = matchMedia("(prefers-reduced-motion: reduce)");
+      if (en)
+        $("load").innerHTML =
+          "<strong>APPLE PARK</strong>Building the campus…";
+      let dirty = true,
+        time = 0,
+        min = 600,
+        paused = false,
+        chosen,
+        flight,
+        update = [],
+        pick = () => {},
+        tags = [],
+        hits = [];
+      document.body.append(R.domElement, L.domElement);
+      L.domElement.style.cssText = "position:fixed;inset:0;pointer-events:none";
+      Object.assign(R.shadowMap, { enabled: true, type: T.PCFSoftShadowMap });
+      R.shadowMap.autoUpdate = false;
+      R.shadowMap.needsUpdate = true;
+      R.outputColorSpace = T.SRGBColorSpace;
+      R.toneMapping = T.ACESFilmicToneMapping;
+      Object.assign(O, {
+        enableDamping: true,
+        dampingFactor: 0.07,
+        minPolarAngle: (25 * P) / 180,
+        maxPolarAngle: (70 * P) / 180,
+        minDistance: 3,
+        maxDistance: 70,
+      });
+      O.touches.ONE = T.TOUCH.PAN;
+      O.touches.TWO = T.TOUCH.DOLLY_ROTATE;
+      function home() {
+        return V(0.11, 0.78, 0.93)
+          .normalize()
+          .multiplyScalar(
+            K.aspect > 1.35
+              ? 35
+              : K.aspect > 1
+                ? 39
+                : Math.min(70, 36 / K.aspect),
+          );
+      }
+      function resize() {
+        K.aspect = innerWidth / innerHeight;
+        K.updateProjectionMatrix();
+        O.enablePan = mobile() || navigator.maxTouchPoints > 0;
+        R.shadowMap.needsUpdate = true;
+        R.setPixelRatio(Math.min(devicePixelRatio, mobile() ? 1.4 : 1.75));
+        for (let r of [R, L]) r.setSize(innerWidth, innerHeight);
+        dirty = true;
+      }
+      resize();
+      new ResizeObserver(resize).observe(document.documentElement);
+      O.target.copy(center);
+      K.position.copy(center).add(home());
+      O.addEventListener("change", () => (dirty = true));
+      function mesh(g, m) {
+        let o = new T.Mesh(g, m);
+        S.add(o);
+        return o;
+      }
+      const std = (color, opt) =>
+          new T.MeshStandardMaterial({ color, roughness: 0.92, ...opt }),
+        sun = new T.DirectionalLight(0xfff1de, 2.8),
+        hemi = new T.HemisphereLight(0xeef6fa, 0x8f8270, 1.3),
+        fill = new T.DirectionalLight(0xbfd6ff, 0.35);
+      fill.position.set(-5, 4, -5);
+      S.add(sun, hemi, fill, sun.target);
+      sun.target.position.copy(center);
+      sun.castShadow = true;
+      sun.shadow.mapSize.set(2048, 2048);
+      Object.assign(sun.shadow.camera, {
+        left: -20,
+        right: 20,
+        top: 22,
+        bottom: -22,
+        near: 1,
+        far: 90,
+      });
+      sun.shadow.camera.updateProjectionMatrix();
+      Object.assign(sun.shadow, {
+        bias: -0.0006,
+        normalBias: 0.045,
+        radius: 3,
+      });
+      S.fog = new T.Fog(0xf4eee3, 42, 150);
+      let uniforms = T.UniformsUtils.clone(T.UniformsLib.fog);
+      for (let n of [
+        "uTop",
+        "uHorizon",
+        "uSun",
+        "water",
+        "uSunDir",
+        "uNight",
+        "time",
+      ])
+        uniforms[n] = { value: 0 };
+      function shader(sky) {
+        return new T.ShaderMaterial({
+          uniforms,
+          fog: !sky,
+          side: sky ? T.BackSide : T.DoubleSide,
+          depthWrite: !sky,
+          vertexShader: `varying vec3 p;
+#include <fog_pars_vertex>
+void main(){p=(modelMatrix*vec4(position,1.)).xyz;vec4 mvPosition=viewMatrix*vec4(p,1.);gl_Position=projectionMatrix*mvPosition;
+#include <fog_vertex>
+}`,
+          fragmentShader: `varying vec3 p;uniform vec3 uTop,uHorizon,uSun,uSunDir,water;uniform float uNight,time;
+#include <fog_pars_fragment>
+void main(){vec3 d=normalize(p-cameraPosition);float h=fract(sin(dot(floor(d*180.),vec3(13.,73.,43.)))*43758.54);
+float a=sin(p.x*3.+time+p.z)*sin(p.z*5.-time*.6+p.x);
+vec3 c=${sky ? "mix(uHorizon,uTop,smoothstep(-.02,.55,d.y))+uSun*.35*pow(max(dot(d,uSunDir),0.),18.)+uNight*step(.9965,h)" : "water*mix(vec3(1.),vec3(.41,.63,.71),smoothstep(6.,36.,length(p.xz)))+a*.029+.19*smoothstep(.975,1.,a)"};
+gl_FragColor=vec4(c,1.);
+#include <colorspace_fragment>
+#include <fog_fragment>
+}`,
+        });
+      }
+      const sky = mesh(new T.SphereGeometry(170), shader(true)),
+        sea = shader(false);
+      mesh(new T.CircleGeometry(160, 64).rotateX(-P / 2), sea).position.y =
+        -0.18;
+      const glow = std("white", { emissive: 0xffc777 });
+      function light() {
+        let k = DATA.keys,
+          j = k.findIndex((x) => +x[0] > min),
+          a = k[j - 1],
+          b = k[j],
+          f = (min - a[0]) / (b[0] - a[0]),
+          col = (i) => C("#" + a[i]).lerp(C("#" + b[i]), f),
+          num = (i) => +a[i] + (b[i] - a[i]) * f,
+          t = T.MathUtils.clamp((Math.floor(min / 10) * 10 - 360) / 720, 0, 1),
+          az = P * (0.15 + 0.7 * t),
+          el = 0.35 + sin(t * P) * 0.75,
+          d = V(cos(az) * cos(el), sin(el), 0.55 * cos(el) + 0.35).normalize();
+        if (sun.userData.angle !== az) {
+          sun.userData.angle = az;
+          R.shadowMap.needsUpdate = true;
+        }
+        sun.position.copy(center).addScaledVector(d, 40);
+        sun.color.copy(col(3));
+        sun.intensity = num(4);
+        hemi.color.copy(col(5));
+        hemi.groundColor.copy(col(6));
+        hemi.intensity = num(7);
+        glow.emissiveIntensity = num(8) * 3.2;
+        S.fog.color.copy(col(2));
+        Object.entries({
+          uTop: col(1),
+          uHorizon: col(2),
+          uSun: col(3),
+          uSunDir: d,
+          uNight: num(8),
+          water: col(9),
+          time,
+        }).forEach(([n, v]) => (uniforms[n].value = v));
+      }
+      function label(str, p, obj, cls = "") {
+        let e = document.createElement("button");
+        e.className = "tag " + cls;
+        e.innerHTML = str;
+        e.style.pointerEvents = "auto";
+        e.onclick = () => pick(obj);
+        let o = new CSS2DObject(e);
+        o.position.copy(p);
+        S.add(o);
+        tags.push({ o, e, obj });
+        return o;
+      }
+      function batch(arr, m) {
+        let g = U.mergeGeometries(arr);
+        let o = mesh(g, m);
+        o.receiveShadow = true;
+        return o;
+      }
+      let paths = [],
+        bands = [],
+        foam = [],
+        shallows = [],
+        walls = [],
+        wood = [],
+        graph = new Map();
+      function link(a, b) {
+        for (let x of [a, b]) if (!graph.has(x)) graph.set(x, []);
+        graph.get(a).push(b);
+        graph.get(b).push(a);
+      }
+      function ring(a, b, p, h) {
+        return new T.RingGeometry(a, b, 6, 1, P / 6)
+          .rotateX(-P / 2)
+          .translate(p.x, h, p.z);
+      }
+      function texture(draw, n = 256) {
+        let c = document.createElement("canvas");
+        c.width = c.height = n;
+        draw(c.getContext("2d"));
+        let t = new T.CanvasTexture(c);
+        t.colorSpace = T.SRGBColorSpace;
+        t.wrapS = t.wrapT = T.RepeatWrapping;
+        return t;
+      }
+      let maps = [0, 1, 2].map((i) =>
+        texture((c) => {
+          c.fillStyle = "#fff";
+          c.fillRect(0, 0, 256, 256);
+          c.fillStyle = "#ede5da";
+          for (let y = 0; y < 256; y += 16)
+            for (let x = 0; x < 256; x += 32) {
+              if (i === 1) c.fillRect(x, y, 3, 3);
+              else {
+                c.fillRect(x, y, 32, 1);
+                if (!i) c.fillRect(x + (y % 32), y, 1, 16);
+              }
+            }
+        }),
+      );
+      for (let s of I) {
+        let { q, r, i } = s,
+          p = (s.p = V(Math.sqrt(3) * 2.28 * (q + r / 2), 0.65, 3.42 * r)),
+          g = new T.CircleGeometry(1.97, 6).rotateZ(P / 6).rotateX(-P / 2),
+          u = g.attributes.uv;
+        for (let j = 0; j < u.count; j++)
+          u.setXY(
+            j,
+            (g.attributes.position.getX(j) + p.x) / 2.2,
+            (g.attributes.position.getZ(j) + p.z) / 2.2,
+          );
+        let o = mesh(
+          g,
+          std(["#eee0bd", "#dfedbd", "#f6ddbc"][i % 3], { map: maps[i % 3] }),
+        );
+        o.position.copy(p);
+        o.receiveShadow = true;
+        o.userData.obj = s;
+        hits.push(o);
+        walls.push(
+          new T.CylinderGeometry(2, 1.96, 0.84, 6).translate(p.x, 0.17, p.z),
+        );
+        bands.push(
+          new T.CylinderGeometry(2.02, 2, 0.16, 6).translate(p.x, 0.56, p.z),
+        );
+        paths.push(ring(1.66, 1.94, p, 0.655), ring(1.97, 2.02, p, 0.65));
+        foam.push(ring(2.12, 2.18, p, -0.16));
+        shallows.push(ring(2, 2.72, p, -0.17));
+        s.nodes = Array.from({ length: 12 }, (_, j) =>
+          p
+            .clone()
+            .add(
+              V(cos((j * P) / 6), 0, sin((j * P) / 6)).multiplyScalar(
+                j % 2 ? 1.8 : 1.8 * cos(P / 6),
+              ),
+            )
+            .add(V(0, 0.025, 0)),
+        );
+        s.nodes.forEach((x, j) => link(x, s.nodes[(j + 1) % 12]));
+        for (let b of I.slice(0, i))
+          if (p.distanceTo(b.p) < 4) {
+            let j =
+                (Math.round((Math.atan2(b.p.z - p.z, b.p.x - p.x) * 6) / P) +
+                  12) %
+                12,
+              x = s.nodes[j],
+              y = b.nodes[(j + 6) % 12];
+            link(x, y);
+            for (let l = 0; l < 9; l++) {
+              let t = (l + 0.5) / 9,
+                v = x.clone().lerp(y, t);
+              wood.push(
+                new T.BoxGeometry(0.09, 0.06, 0.38)
+                  .rotateY((-j * P) / 6)
+                  .translate(v.x, 0.65 + 0.085 * sin(t * P), v.z),
+              );
+            }
+          }
+        s.tag = label(
+          "<b>" +
+            String(i + 1).padStart(2, "0") +
+            "</b> " +
+            s.zone +
+            "<span>" +
+            s.title +
+            "</span>",
+          p.clone().add(V(0, -0.08, 1.63)),
+          s,
+        );
+      }
+      batch(walls, sea);
+      batch(paths, std("#e4d6c3"));
+      batch(bands, std("#dc835c"));
+      batch(wood, std("#b48560"));
+      for (let [a, c, opacity] of [
+        [foam, "white", 0.55],
+        [shallows, "#c3fafa", 0.24],
+      ])
+        batch(
+          a,
+          new T.MeshBasicMaterial({
+            color: c,
+            transparent: true,
+            opacity,
+            depthWrite: false,
+            polygonOffset: true,
+            polygonOffsetFactor: -1,
+          }),
+        );
+      let geos = {
+          b: new T.BoxGeometry(),
+          r: new RoundedBoxGeometry(1, 1, 1, 2, 0.12),
+          c: new T.CylinderGeometry(0.5, 0.5, 1, 14),
+          k: new T.ConeGeometry(0.5, 1, 12),
+          h: new T.ConeGeometry(0.71, 1, 4).rotateY(P / 4),
+          s: new T.SphereGeometry(0.5, 14, 10),
+          d: new T.SphereGeometry(0.5, 16, 8, 0, 2 * P, 0, P / 2),
+          t: new T.TorusGeometry(0.42, 0.065, 7, 22),
+          i: new T.IcosahedronGeometry(0.5, 1),
+          g: new T.BoxGeometry(),
+          l: new T.SphereGeometry(0.5, 8, 6),
+        },
+        parts = {},
+        base,
+        owner,
+        scale,
+        small = false;
+      const coral = "#db6a41",
+        cream = "#fff5db",
+        ink = "#293642",
+        gold = "#ffbf39",
+        teal = "#39888e",
+        pink = "#f2a9b9",
+        brown = "#ad7151",
+        green = "#87b86b",
+        palette = [coral, teal, "#687ac0", gold, pink];
+      function start(p, obj, size = 1) {
+        base = p;
+        owner = obj;
+        scale = size;
+      }
+      function add(kind, color, x, y, z, w, h = w, d = w, rz = 0, ry = 0) {
+        let m = new T.Matrix4()
+          .makeRotationFromEuler(new T.Euler(0, ry, rz))
+          .scale(
+            V(w, h, d).multiplyScalar(scale * (1 + (random() - 0.5) * 0.0144)),
+          )
+          .setPosition(base.clone().addScaledVector(V(x, y, z), scale));
+        (parts[(small ? "_" : "") + kind] ??= []).push({
+          kind,
+          m,
+          color,
+          obj: owner,
+        });
+      }
+      function model(type, a, o) {
+        const B = (...p) => add("r", ...p),
+          ball = (...p) => add("s", ...p),
+          metal = "#d6dce3",
+          dark = "#202837",
+          blue = "#66bde1",
+          mint = "#61c8ad";
+        add("c", cream, 0, 0.07, 0, 1.03, 0.13, 1.03);
+        add("c", a, 0, 0.145, 0, 0.98, 0.035, 0.98);
+        function display(x, y, z, w, h, c = a) {
+          B(metal, x, y, z, w, h, 0.105);
+          B(dark, x, y, z + 0.04, w * 0.96, h * 0.97, 0.07);
+          B(c, x, y, z + 0.072, w * 0.88, h * 0.89, 0.028);
+          ball(
+            "#ffd680",
+            x + w * 0.14,
+            y + h * 0.17,
+            z + 0.089,
+            w * 0.28,
+            w * 0.28,
+            0.021,
+          );
+          ball(
+            teal,
+            x - w * 0.08,
+            y - h * 0.19,
+            z + 0.092,
+            w * 0.69,
+            h * 0.39,
+            0.022,
+          );
+          ball(
+            "#84e0ca",
+            x + w * 0.16,
+            y - h * 0.27,
+            z + 0.097,
+            w * 0.5,
+            h * 0.22,
+            0.02,
+          );
+        }
+        function keys() {
+          B(metal, 0, 0.22, 0.07, 0.98, 0.105, 0.62);
+          for (let j = 0; j < 4; j++)
+            for (let k = -4; k <= 4; k++)
+              B(dark, k * 0.094, 0.28, -0.17 + j * 0.077, 0.078, 0.025, 0.06);
+          B("#acb7c5", 0, 0.279, 0.26, 0.32, 0.01, 0.17);
+        }
+        switch (type) {
+          case "laptop":
+            keys();
+            display(0, 0.61, -0.22, 1.01, 0.69);
+            break;
+          case "keyboard":
+            keys();
+            display(0, 0.6, -0.19, 0.9, 0.65, blue);
+            break;
+          case "monitor":
+          case "desktop":
+            B(metal, 0, 0.21, 0, 0.55, 0.08, 0.37);
+            B(metal, 0, 0.4, 0, 0.19, 0.37, 0.09);
+            display(0, 0.81, 0, 1.15, 0.78, type === "desktop" ? mint : a);
+            B(type === "desktop" ? a : metal, 0, 0.46, 0.07, 1.12, 0.09, 0.055);
+            break;
+          case "studio":
+          case "box":
+          case "tv": {
+            let h = type === "studio" ? 0.64 : 0.33;
+            B(type === "tv" ? dark : metal, 0, 0.17 + h / 2, 0, 0.87, h, 0.78);
+            B(ink, -0.17, 0.17 + h * 0.48, 0.396, 0.28, 0.035, 0.02);
+            ball(cream, 0.25, 0.17 + h * 0.48, 0.397, 0.036);
+            if (type === "tv") {
+              B(metal, 0.3, 0.49, 0.33, 0.17, 0.68, 0.12, -0.22);
+              ball(ink, 0.34, 0.67, 0.4, 0.14, 0.14, 0.04);
+            }
+            break;
+          }
+          case "duo":
+            display(-0.25, 0.71, 0, 0.49, 1.05, blue);
+            display(0.25, 0.71, 0, 0.49, 1.05, "#ae91de");
+            break;
+          case "phone":
+          case "pad":
+            display(0, 0.72, 0, type === "pad" ? 0.79 : 0.55, 1.08);
+            B(ink, 0, 1.18, 0.099, 0.16, 0.04, 0.023);
+            break;
+          case "camera":
+            B(coral, 0, 0.72, 0, 0.6, 1.1, 0.14);
+            B("#f4965d", 0, 1.055, 0.074, 0.56, 0.38, 0.1);
+            for (let [x, y] of [
+              [-0.155, 1.14],
+              [-0.155, 0.975],
+              [0.009, 1.05],
+            ]) {
+              ball(metal, x, y, 0.129, 0.17, 0.17, 0.05);
+              ball(ink, x, y, 0.15, 0.14, 0.14, 0.057);
+              ball(blue, x + 0.025, y + 0.024, 0.176, 0.04);
+            }
+            break;
+          case "watch":
+          case "ultra":
+            B(type === "ultra" ? coral : a, 0, 0.75, 0, 0.44, 1.16, 0.2);
+            B(metal, 0, 0.75, 0.08, 0.69, 0.79, 0.25);
+            B(ink, 0, 0.75, 0.19, 0.62, 0.71, 0.12);
+            for (let j = 0; j < 3; j++)
+              add(
+                "t",
+                [pink, gold, mint][j],
+                0,
+                0.75,
+                0.258,
+                0.56 - 0.13 * j,
+                0.56 - 0.13 * j,
+                0.36,
+              );
+            ball(coral, 0.36, 0.85, 0.09, 0.11);
+            break;
+          case "vision":
+            add("t", metal, 0, 0.63, -0.04, 1, 0.91, 0.49, P / 2);
+            B(cream, 0, 0.7, 0.16, 1.08, 0.59, 0.43);
+            B("#313752", 0, 0.7, 0.3, 1.04, 0.55, 0.33);
+            ball("#737caa", 0, 0.79, 0.46, 0.75, 0.19, 0.025);
+            ball(cream, 0, 0.405, 0.37, 0.2);
+            break;
+          case "max":
+            add("t", metal, 0, 0.82, 0, 1.04, 1.15, 0.95);
+            for (let x of [-0.39, 0.39]) {
+              B(a, x, 0.52, 0, 0.29, 0.6, 0.47);
+              B(ink, x * 0.69, 0.52, 0, 0.13, 0.53, 0.4);
+            }
+            break;
+          case "buds":
+          case "probuds":
+            B(cream, 0, 0.4, 0, 0.86, 0.45, 0.49);
+            for (let x of [-0.22, 0.22]) {
+              B(cream, x, 0.79, 0, 0.13, 0.49, 0.15);
+              ball(cream, x, 1.03, 0, 0.38, 0.33, 0.31);
+              ball(ink, x, 1.055, 0.137, 0.17, 0.1, 0.05);
+            }
+            break;
+          case "mini":
+          case "pod": {
+            let h = type === "mini" ? 0.77 : 1.04;
+            for (let j = 0; j < 12; j++)
+              add(
+                "c",
+                j % 2 ? "#445569" : "#586a78",
+                0,
+                0.2 + (j * h) / 12,
+                0,
+                0.78 + 0.11 * sin((j * P) / 11),
+                h / 12 + 0.003,
+              );
+            add("c", dark, 0, h + 0.17, 0, 0.76, 0.05);
+            add("c", pink, 0, h + 0.2, 0, 0.36, 0.02);
+            break;
+          }
+          case "pencil":
+          case "pen":
+            for (let j = -1; j < 2; j++) {
+              B(j ? cream : a, j * 0.2, 0.77, 0, 0.125, 1.05, 0.13, -0.21 * j);
+              add("k", cream, j * 0.33, 1.35, 0, 0.12, 0.19, 0.12, -0.21 * j);
+            }
+            break;
+          case "tag":
+            ball(metal, 0, 0.66, 0, 1, 1, 0.34);
+            ball(cream, 0, 0.66, 0.08, 0.89, 0.89, 0.29);
+            add("t", a, 0, 0.66, 0.23, 0.52);
+            ball(a, 0, 0.66, 0.23, 0.15);
+            break;
+          default: {
+            B(a, 0, 0.67, 0, 0.98, 0.98, 0.32);
+            if (type === "music") {
+              for (let x of [-0.16, 0.16]) {
+                ball(cream, x - 0.06, 0.48 + x * 0.45, 0.19, 0.22, 0.17, 0.07);
+                B(cream, x, 0.7 + x * 0.45, 0.19, 0.061, 0.45, 0.04);
+              }
+              B(cream, 0, 0.93, 0.19, 0.39, 0.09, 0.05, 0.36);
+            } else if (type === "cloud") {
+              for (let x of [-0.19, 0, 0.19])
+                ball(cream, x, x ? 0.63 : 0.73, 0.18, 0.34, 0.35, 0.13);
+            } else if (type === "film") {
+              add("h", cream, 0.04, 0.67, 0.19, 0.5, 0.48, 0.1, -P / 2);
+            } else if (type === "book") {
+              for (let x of [-0.17, 0.17])
+                B(cream, x, 0.69, 0.19, 0.31, 0.47, 0.06);
+            } else if (type === "home") {
+              B(cream, 0, 0.63, 0.18, 0.5, 0.4, 0.06);
+              add("h", cream, 0, 0.95, 0.2, 0.72, 0.3, 0.12);
+              B(a, 0, 0.56, 0.22, 0.13, 0.26, 0.04);
+            } else if (type === "wallet") {
+              for (let j = 0; j < 3; j++)
+                B(
+                  [gold, mint, dark][j],
+                  0,
+                  0.83 - j * 0.13,
+                  0.18 + j * 0.035,
+                  0.68,
+                  0.32,
+                  0.05,
+                );
+            } else if (type === "game") {
+              B(cream, 0, 0.68, 0.2, 0.68, 0.34, 0.12);
+              for (let x of [-0.18, 0.18]) ball(ink, x, 0.68, 0.26, 0.1);
+            } else if (type === "store") {
+              for (let x of [-1, 1])
+                B(cream, x * 0.13, 0.69, 0.2, 0.08, 0.63, 0.06, x * 0.48);
+              B(cream, 0, 0.56, 0.2, 0.65, 0.08, 0.06);
+            } else
+              for (let j = 0; j < 3; j++)
+                add(
+                  "t",
+                  [cream, gold, teal][j],
+                  0,
+                  0.67,
+                  0.19,
+                  0.75 - j * 0.2,
+                  0.75 - j * 0.2,
+                  0.41,
+                );
+          }
+        }
+        for (let x of [-0.075, 0.075]) ball(ink, x, 0.085, 0.513, 0.047);
+      }
+      function tree(n) {
+        add("c", brown, 0, 0.32, 0, 0.1, 0.62);
+        if (n % 3 === 0)
+          for (let j = 0; j < 3; j++)
+            add(
+              "k",
+              ["#498271", "#72a563", green][j],
+              0,
+              0.54 + j * 0.21,
+              0,
+              0.66 - j * 0.12,
+              0.58,
+            );
+        else
+          for (let j = 0; j < 4; j++)
+            add(
+              "s",
+              n % 3 === 1
+                ? [pink, "#ffced2"][j % 2]
+                : [green, "#a4ce76"][j % 2],
+              cos(j * 2) * 0.14,
+              0.64 + j * 0.082,
+              sin(j * 2) * 0.13,
+              0.49,
+              0.55,
+              0.49,
+            );
+      }
+      for (let s of I) {
+        let size = 0.62 - (0.16 * (s.items.length - 3)) / 4;
+        s.items.forEach((o, j) => {
+          o.s = s;
+          let spot = [
+            V(0, 0, -0.48),
+            V(-0.75, 0, 0.52),
+            V(0.75, 0, 0.52),
+            V(0, 0, 0.95),
+            V(-1, 0, -0.29),
+            V(1, 0, -0.29),
+          ];
+          if (s.items.length === 7)
+            spot = [
+              V(0, 0, -0.37),
+              ...Array.from({ length: 6 }, (_, k) =>
+                V(
+                  1.08 * cos((k * P) / 3 + P / 6),
+                  0,
+                  1.08 * sin((k * P) / 3 + P / 6),
+                ),
+              ),
+            ];
+          o.p = s.p.clone().add(spot[j]);
+          o.size = j ? size : 1.15;
+          start(o.p, o, o.size);
+          model(o.model, palette[(s.i + j) % 5], o);
+          o.badge = label(
+            o.name,
+            o.p.clone().add(V(0, o.size * 1.47 + 0.12, 0)),
+            o,
+            "product",
+          );
+          o.badge.visible = false;
+        });
+        for (let j = 0; j < 6; j++) {
+          let a = (j * P) / 3 + P / 6;
+          start(s.nodes[j * 2 + 1], s);
+          add("c", ink, 0, 0.19, 0, 0.032, 0.4);
+          add("l", cream, 0, 0.41, 0, 0.115);
+          if (j !== 1) {
+            start(
+              s.p.clone().add(V(cos(a - 0.18) * 1.47, 0, sin(a - 0.18) * 1.47)),
+              s,
+              0.62 + random() * 0.29,
+            );
+            tree(s.i);
+          }
+          small = true;
+          start(
+            s.p.clone().add(V(cos(a + 0.21) * 1.48, 0, sin(a + 0.21) * 1.48)),
+            s,
+          );
+          add("s", green, 0, 0.11, 0, 0.29, 0.23, 0.29);
+          add("s", gold, 0, 0.21, 0, 0.08);
+          small = false;
+        }
+      }
+      for (let [x, z] of [
+        [-10, -7],
+        [10, 2],
+        [-9, 8],
+        [9, 8],
+        [12, -10],
+      ]) {
+        start(V(x, -0.18, z));
+        add("s", "#e9ce92", 0, 0, 0, 2, 0.58, 1.6);
+        add("s", green, 0, 0.12, 0, 1.72, 0.5, 1.38);
+        if (x === 10) {
+          for (let i = 0; i < 5; i++)
+            add(
+              "c",
+              i % 2 ? coral : cream,
+              0,
+              0.45 + i * 0.29,
+              0,
+              0.61 - i * 0.05,
+              0.31,
+            );
+          add("k", coral, 0, 1.98, 0, 0.77, 0.48);
+        } else tree(Math.abs(x));
+      }
+      for (let [x, z] of [
+        [5, 9],
+        [-11, 3],
+        [9, -7],
+        [-10, -3],
+      ]) {
+        start(V(x, -0.14, z));
+        add("r", coral, 0, 0.04, 0, 0.83, 0.18, 0.34);
+        add("c", brown, 0, 0.49, 0, 0.036, 0.95);
+        add("k", cream, 0, 0.59, 0, 0.61, 0.74, 0.09);
+      }
+      const hub = V(0, 0.65, 0),
+        park = { park: true, p: hub };
+      start(hub, park);
+      add("c", "#85b774", 0, -0.45, 0, 10.24, 0.86, 10.24);
+      add("c", "#b8d885", 0, 0, 0, 10.14, 0.09, 10.14);
+      add("c", "#ffe6b5", 0, 0.05, 0, 6.22, 0.045, 6.22);
+      add("c", "#a6d176", 0, 0.08, 0, 5.96, 0.045, 5.96);
+      add("s", "#f5e7b9", -0.38, 0.1, 0.24, 3.18, 0.17, 2.2);
+      add("s", "#61bec5", -0.38, 0.16, 0.24, 2.99, 0.14, 2.04);
+      for (let j = 0; j < 70; j++) {
+        let a = j * 2.4,
+          r = 1.68 + random() * 1.21;
+        start(
+          hub.clone().add(V(cos(a) * r, 0.08, sin(a) * r)),
+          park,
+          0.27 + random() * 0.47,
+        );
+        tree(j % 7 === 1 ? 1 : 2);
+      }
+      for (let j = 0; j < 120; j++) {
+        let a = (j * P) / 60,
+          zone =
+            I[
+              [6, 10, 9, 11, 8, 7, 3, 4, 0, 1, 5, 2][
+                Math.floor((j + 5) / 10) % 12
+              ]
+            ];
+        start(hub.clone().add(V(cos(a) * 3.91, 0, sin(a) * 3.91)), zone);
+        function slab(col, y, w, h, d = 0.225, kind = "b") {
+          add(kind, col, 0, y, 0, w, h, d, 0, -a);
+        }
+        slab("#337785", 0.59, 1.14, 1.1, 0.24);
+        for (let y of [0.09, 0.37, 0.65, 0.93, 1.21])
+          slab("#fff8e9", y, 1.36, 0.065, 0.253);
+        slab("#42617a", 1.257, 1.12, 0.038, 0.24);
+        if (j % 10 === 5) slab(cream, 1.3, 1.37, 0.075, 0.19);
+        else {
+          slab("#6791a2", 1.284, 0.83, 0.027, 0.183);
+          slab("#385876", 1.302, 0.036, 0.022, 0.195);
+        }
+        for (let r of [0.576, -0.576])
+          add(
+            "b",
+            j % 10 === 5 ? cream : "#93c6c6",
+            cos(a) * r,
+            0.63,
+            sin(a) * r,
+            0.036,
+            1.12,
+            0.033,
+            0,
+            -a,
+          );
+        if (j % 3 === 1)
+          add(
+            "g",
+            "#addadd",
+            cos(a) * 0.573,
+            0.77,
+            sin(a) * 0.573,
+            0.02,
+            0.184,
+            0.11,
+            0,
+            -a,
+          );
+        if (j % 10 === 0) {
+          start(hub, zone);
+          add(
+            "r",
+            cream,
+            cos(a) * 4.88,
+            0.055,
+            sin(a) * 4.88,
+            0.79,
+            0.09,
+            0.46,
+            0,
+            -a,
+          );
+        }
+      }
+      for (let s of I) {
+        let a = Math.atan2(s.p.z, s.p.x),
+          r = Math.hypot(s.p.x, s.p.z) - 1.6;
+        start(hub, s);
+        add(
+          "r",
+          "#dbc7a1",
+          (cos(a) * (r + 4.8)) / 2,
+          0.01,
+          (sin(a) * (r + 4.8)) / 2,
+          r - 4.65,
+          0.13,
+          0.42,
+          0,
+          -a,
+        );
+        start(s.p.clone().add(V(-0.82, 0, -0.74)), s, 0.82);
+        if (s.i === 2 || s.i === 6) {
+          add("c", "#74b9c2", 0, 0.38, 0, 0.83, 0.76, 0.83);
+          add("c", ink, 0, 0.78, 0, 1.1, 0.09, 1.1);
+          add("d", cream, 0, 0.825, 0, 1.09, 0.19, 1.09);
+        } else if ([1, 5, 8, 11].includes(s.i)) {
+          add("r", "#78adb1", 0, 0.3, 0, 0.98, 0.6, 0.55);
+          add("r", cream, 0, 0.65, 0, 1.19, 0.115, 0.79);
+          for (let x of [-0.39, 0, 0.39])
+            add("c", cream, x, 0.32, 0.29, 0.05, 0.64, 0.05);
+        } else if (s.i === 10) {
+          for (let i = 0; i < 3; i++)
+            add(
+              "t",
+              [coral, gold, teal][i],
+              0,
+              0.47,
+              0,
+              1 - i * 0.24,
+              1 - i * 0.24,
+              0.63,
+            );
+        } else {
+          tree(2);
+          for (let j = 0; j < 4; j++)
+            add(
+              "s",
+              coral,
+              0.23 * cos(j * 2),
+              0.75 + 0.09 * sin(j),
+              0.22 * sin(j * 2),
+              0.13,
+            );
+        }
+      }
+      label("Apple Park", V(0, 1.32, 0), park, "parkname");
+
+      let solid = std("white", { roughness: 0.78 }),
+        batches = [];
+      for (let [k, list] of Object.entries(parts)) {
+        let kind = list[0].kind,
+          m = new T.InstancedMesh(
+            geos[kind],
+            "gl".includes(kind) ? glow : solid,
+            list.length,
+          );
+        list.forEach(({ m: a, color }, i) => {
+          m.setMatrixAt(i, a);
+          m.setColorAt(i, C(color));
+        });
+        m.userData.list = list;
+        m.castShadow = m.receiveShadow = true;
+        S.add(m);
+        hits.push(m);
+        batches.push([k, m, list]);
+      }
+      let noise = new SimplexNoise({ random }),
+        land = new T.PlaneGeometry(170, 170, 160, 160).rotateX(-P / 2),
+        pos = land.attributes.position,
+        colors = [];
+      function height(x, z) {
+        let r = Math.hypot(x, z);
+        return (
+          Math.floor(
+            (-1.7 +
+              T.MathUtils.smoothstep(r, 16, 44) *
+                (10 +
+                  noise.noise(x / 10, z / 10) * 6 +
+                  noise.noise(x / 4, z / 4) * 1.7) *
+                (z > 0 ? 0.35 : 1)) *
+              3,
+          ) / 3
+        );
+      }
+      for (let i = 0; i < pos.count; i++) {
+        let h = height(pos.getX(i), pos.getZ(i));
+        pos.setY(i, h);
+        colors.push(
+          ...C(
+            h < 0
+              ? "#8fb3ad"
+              : h < 0.5
+                ? "#d9c9a3"
+                : h < 3
+                  ? "#aec493"
+                  : h < 6
+                    ? "#a3b986"
+                    : h < 10
+                      ? "#6f8a62"
+                      : "#b2a38d",
+          ).toArray(),
+        );
+      }
+      land.setAttribute("color", new T.Float32BufferAttribute(colors, 3));
+      mesh(land, std("white", { flatShading: true, vertexColors: true }));
+      for (let g of [geos.k, geos.i]) {
+        let m = new T.InstancedMesh(
+          g,
+          std("white", { flatShading: true }),
+          mobile() ? 600 : 2100,
+        );
+        for (let i = 0; i < m.count; i++) {
+          let a = random() * 2 * P,
+            r = 16 + random() * 36,
+            x = r * cos(a),
+            z = r * sin(a),
+            h = height(x, z),
+            w = 0.5 + random();
+          m.setMatrixAt(
+            i,
+            new T.Matrix4()
+              .makeScale(w, w * 1.7, w)
+              .setPosition(x, h > 0 ? h + w * 0.42 : -4, z),
+          );
+          m.setColorAt(i, C(["#638f75", "#87ab6b", "#50857b"][i % 3]));
+        }
+        S.add(m);
+      }
+      let clouds = [];
+      for (let j = 0; j < 12; j++)
+        for (let k = -2; k <= 2; k++)
+          clouds.push(
+            new T.SphereGeometry(2.6 - Math.abs(k) * 0.6, 10, 8).translate(
+              j * 9 - 54 + k * 1.6,
+              11 + (j % 4) * 2,
+              -29 - (j % 3) * 9,
+            ),
+          );
+      let cloud = batch(clouds, std("white"));
+      update.push(() => {
+        cloud.position.x = ((time * 0.22 + 54) % 108) - 54;
+        for (let [k, m] of batches)
+          if (k.startsWith("_")) m.visible = O.getDistance() < 26;
+      });
+      const div = (id, html) => {
+        let d = document.createElement("div");
+        d.id = id;
+        d.innerHTML = html;
+        document.body.append(d);
+        return d;
+      };
+      div(
+        "style",
+        `<style>
+#brand,#nav,#hud,.sheet,#toggle,#legend,#log{position:fixed;z-index:2;background:#fffcf4ed;backdrop-filter:blur(16px);border:1px solid #fff9;box-shadow:0 5px 15px #47291112,0 16px 45px #33241815;border-radius:18px;padding:6px}
+#brand{left:22px;top:22px;padding:15px 21px;display:flex;align-items:center;gap:13px}#brand i{background:#db6a41;color:white;width:46px;text-align:center;border-radius:16px;font:34px/46px Georgia}strong{font-size:23px;letter-spacing:.5px}small{display:block;font:700 10px ui-monospace,monospace;letter-spacing:2px;color:#996044;margin-bottom:4px}
+#nav{left:22px;top:114px}#nav button{padding:9px 13px}#hud{bottom:24px;left:50%;transform:translateX(-50%);display:flex;align-items:center;border-radius:30px;padding:9px 14px;white-space:nowrap}#hud button{font-size:12px;min-width:54px;border-radius:16px}#hud i{display:block;font:22px/26px system-ui}#clock{font:italic bold 26px Georgia;padding:0 17px 0 8px}#hud button:nth-child(6){margin-left:12px}#toggle,.handle{display:none}.sheet,#log{padding:20px;overflow:auto;max-height:calc(100dvh - 132px);border-radius:22px;top:21px;right:21px;width:318px;z-index:4}#card{left:22px;top:185px;width:340px;max-height:calc(100dvh - 300px)}#log{max-height:46vh;font-size:13px}.close{float:right;font-size:21px;width:44px}h2{margin:7px 0 18px}p{line-height:1.7}input,select{width:100%;background:#eeeae0;margin:6px 0 10px}.row{width:100%;text-align:left;border-bottom:1px solid #37250014}.chip{background:white;border-radius:99px;box-shadow:0 2px 8px #4a2a1414;margin:3px;font-size:13px}summary{padding-top:12px}details button{padding-left:24px;color:#466360}.num{display:inline-block;padding:12px;background:#f7e8cd;border-radius:14px;margin:3px}.num b{font:italic 22px Georgia;color:#b74e2c}#legend{bottom:119px;left:50%;transform:translateX(-50%);font-size:12px;padding:9px 16px;white-space:nowrap}.teacher{background:#315e61;color:white;font-size:11px}.pin,.product{background:#294f50;color:white;font-size:12px;padding:4px 9px}.pin{background:#bd502d}a{color:#276964}.num{font-size:13px}.tag{max-width:190px}[hidden]{display:none!important}#thumb{width:150px;display:block;margin:auto}
+#brand svg{width:54px;height:54px}.tag span{display:block;font:600 11px system-ui;color:#bf532b}.tag:has(span){border-radius:14px;padding:5px 12px}.tag.on span{color:#fcea8b}.parkname{background:#204b49;color:white;letter-spacing:1px}.tag b{margin-right:3px}@media(max-width:800px){#brand svg{width:38px;height:38px}.tag:has(span){padding:3px 6px}.tag span{font-size:9px}}</style>`,
+      );
+      const btn = (t, id) => '<button id="' + id + '">' + tr(t) + "</button>",
+        pad = (n) => String(Math.floor(n)).padStart(2, "0"),
+        circle = "①②③④⑤⑥⑦",
+        route = (f) => I[f.a].title + " → " + I[f.b].title,
+        levels = {
+          official: tr("Pairing"),
+          thematic: tr("Related"),
+          pending: tr("Pending"),
+        };
+      div(
+        "brand",
+        '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 80"><rect width="80" height="80" rx="23" fill="#c7ebed"/><ellipse cx="40" cy="53" rx="39" ry="23" fill="#82bb64"/><ellipse cx="40" cy="43" rx="30" ry="17" fill="none" stroke="#296573" stroke-width="12"/><ellipse cx="40" cy="39" rx="30" ry="17" fill="none" stroke="white" stroke-width="12"/><ellipse cx="40" cy="35" rx="30" ry="17" fill="none" stroke="#345b71" stroke-width="7"/><ellipse cx="40" cy="35" rx="30" ry="17" fill="none" stroke="#96c7db" stroke-width="5" stroke-dasharray="5 2"/><ellipse cx="40" cy="37" rx="18" ry="8" fill="#89bf62"/><ellipse cx="40" cy="39" rx="9" ry="4" fill="#58bdc8"/><g fill="#388561"><circle cx="15" cy="55" r="7"/><circle cx="64" cy="58" r="8"/><circle cx="26" cy="63" r="5"/></g><circle fill="#ffca58" cx="61" cy="10" r="6"/></svg><div><small>APPLE PARK · ' +
+          tr("3D TOUR") +
+          "</small><strong>" +
+          tr("Campus Explorer") +
+          "</strong></div>",
+      );
+      div(
+        "nav",
+        btn("⌖ Map", "all") +
+          btn("☰ List", "list") +
+          btn("? Help", "help"),
+      );
+      let card = div("card", ""),
+        side = div("side", ""),
+        log = div("log", ""),
+        legend = div(
+          "legend",
+          tr(
+            "━━ Pairing　┄┄ Related　··· Pending",
+          ),
+        ),
+        hud = div(
+          "hud",
+          "<div id=clock></div>" +
+            [
+              "◒ Dawn",
+              "☀ Noon",
+              "◓ Dusk",
+              "☾ Night",
+              "♙ Names",
+              "♧ Cargo",
+              "⌁ Links",
+              "Ⅱ Pause",
+              "⊞ Bird’s-eye",
+              "≡ Log",
+            ]
+              .map((x, i) =>
+                btn("<i>" + x[0] + "</i>" + tr(x.slice(2)), "h" + i),
+              )
+              .join(""),
+        );
+      card.className = side.className = "sheet";
+      for (let d of [side, card, legend, log]) d.hidden = true;
+      let buttons = [],
+        pins = [],
+        flags = [false, true, false, false, false, false],
+        tab = 0;
+      function row(t, obj, cls = "row") {
+        return (
+          '<button class="' +
+          cls +
+          '" data-id="' +
+          (buttons.includes(obj)
+            ? buttons.indexOf(obj)
+            : buttons.push(obj) - 1) +
+          '">' +
+          t +
+          "</button>"
+        );
+      }
+      document.addEventListener("click", (e) => {
+        let b = e.target.closest("[data-id]");
+        if (b) pick(buttons[b.dataset.id]);
+      });
+      function panel(d, title, content) {
+        d.hidden = false;
+        d.scrollTop = 0;
+        d.innerHTML =
+          '<div class=handle></div><button class=close aria-label="Close">×</button><h2>' +
+          title +
+          "</h2>" +
+          content;
+        d.querySelector(".close").onclick = () => {
+          d.hidden = true;
+          if (d === card) clear();
+          dirty = true;
+        };
+        dirty = true;
+      }
+      function fly(p, offset, shift = false) {
+        let t = p.clone();
+        if (shift) {
+          if (mobile()) t.y -= offset.length() * 0.105;
+          else
+            t.addScaledVector(
+              V(offset.z, 0, -offset.x).normalize(),
+              -Math.min(1.5, offset.length() * 0.12),
+            );
+        }
+        flight = {
+          a: K.position.clone(),
+          b: O.target.clone(),
+          c: t.clone().add(offset),
+          t,
+          start: performance.now(),
+        };
+        dirty = true;
+      }
+      function clear() {
+        chosen = null;
+        card.hidden = true;
+        for (let o of pins) {
+          S.remove(o);
+          o.material?.dispose();
+          o.geometry?.dispose();
+        }
+        pins = [];
+        tags = tags.filter((t) => t.o.parent);
+        dirty = true;
+      }
+      function related(s) {
+        return F.filter((f) => [f.a, f.b].includes(s.i));
+      }
+      function listing() {
+        log.hidden = true;
+        flags[5] = false;
+        if (mobile()) clear();
+        panel(
+          side,
+          tr("Explore"),
+          '<input id=query placeholder="' +
+            tr("Search areas and products") +
+            '">' +
+            btn("Products", "topics") +
+            btn("Links", "links") +
+            "<div id=results></div>",
+        );
+        function search() {
+          let q = $("query").value.trim().toLowerCase(),
+            has = (x) => x.toLowerCase().includes(q);
+          $("topics").classList.toggle("on", !tab);
+          $("links").classList.toggle("on", !!tab);
+          $("results").innerHTML =
+            (tab
+              ? F.filter((f) => has(route(f) + f.c)).map((f) =>
+                  row(route(f) + " · " + f.c, f),
+                )
+              : I.map((s) => {
+                  let items =
+                    s.items
+                      .map((o, j) =>
+                        has(s.zone + s.title + o.name)
+                          ? row(circle[j] + " " + o.name, o)
+                          : "",
+                      )
+                      .join("") +
+                    (s.teacher && has(s.teacher.name + s.title)
+                      ? row(s.teacher.name, s.teacher)
+                      : "");
+                  return items
+                    ? "<details " +
+                        (q ? "open" : "") +
+                        "><summary>" +
+                        pad(s.i + 1) +
+                        "　" +
+                        s.zone +
+                        " · " +
+                        s.title +
+                        "</summary>" +
+                        row(tr("Explore this area") + " ↗", s) +
+                        items +
+                        "</details>"
+                    : "";
+                })
+            ).join("") || tr("No matches");
+        }
+        $("query").oninput = search;
+        $("topics").onclick = () => {
+          tab = 0;
+          search();
+        };
+        $("links").onclick = () => {
+          tab = 1;
+          search();
+        };
+        search();
+      }
+      $("list").onclick = () => (
+        (dirty = true),
+        side.hidden ? listing() : (side.hidden = true)
+      );
+      $("all").onclick = () => {
+        clear();
+        side.hidden = log.hidden = true;
+        flags[4] = flags[5] = false;
+        fly(center, home());
+      };
+      function help() {
+        clear();
+        side.hidden = true;
+        panel(
+          card,
+          tr("Explore Apple Park"),
+          tr(
+            "<p>① Drag to orbit and scroll to zoom. On touch screens pan with one finger and rotate or pinch with two.</p><p>② Select a campus area, then choose a product to meet it.</p><p>③ Turn on Links to see how products work together.</p>",
+          ) +
+            btn("Visitor stats", "stats") +
+            "<p>" +
+            tr(
+              "Select the ring to browse all 12 areas. This unofficial tour uses an imaginary layout.",
+            ) +
+            "</p>",
+        );
+        $("stats").onclick = stats;
+      }
+      let stats = () => {};
+      $("help").onclick = help;
+      function thumbnail(o) {
+        let scene = new T.Scene(),
+          cam = new T.PerspectiveCamera(32, 1, 0.1, 20);
+        scene.add(new T.HemisphereLight(0xffffff, 0x998877, 2));
+        let l = new T.DirectionalLight(0xffefcc, 2);
+        l.position.set(3, 6, 4);
+        scene.add(l);
+        for (let [, m, list] of batches)
+          for (let part of list)
+            if (part.obj === o) {
+              let x = new T.Mesh(m.geometry, std(part.color));
+              x.applyMatrix4(part.m);
+              scene.add(x);
+            }
+        let box = new T.Box3().setFromObject(scene),
+          p = box.getCenter(V());
+        cam.position
+          .copy(p)
+          .addScaledVector(
+            V(0.5, 0.55, 1).normalize(),
+            box.getSize(V()).length() * 1.7,
+          );
+        cam.lookAt(p);
+        let target = new T.WebGLRenderTarget(160, 160, {
+            colorSpace: T.SRGBColorSpace,
+          }),
+          pixels = new Uint8Array(160 * 160 * 4);
+        R.setRenderTarget(target);
+        R.render(scene, cam);
+        R.readRenderTargetPixels(target, 0, 0, 160, 160, pixels);
+        R.setRenderTarget(null);
+        $("thumb")
+          .getContext("2d")
+          .putImageData(
+            new ImageData(new Uint8ClampedArray(pixels.buffer), 160),
+            0,
+            0,
+          );
+        target.dispose();
+        scene.children.forEach((x) => x.material?.dispose());
+      }
+      pick = (o) => {
+        if (!o) return;
+        if (o.park) {
+          clear();
+          side.hidden = true;
+          panel(
+            card,
+            "Apple Park",
+            "<small>" +
+              tr("CAMPUS DIRECTORY") +
+              "</small>" +
+              I.map((x) =>
+                row(pad(x.i + 1) + "　" + x.zone + " · " + x.title, x),
+              ).join(""),
+          );
+          fly(center, V(1, 10, 9), true);
+          return;
+        }
+        if (o.product) o = o.product;
+        clear();
+        side.hidden = true;
+        flags[4] = false;
+        O.minPolarAngle = (25 * P) / 180;
+        chosen = o;
+        let s = o.s || o,
+          f = o.flow || (o.level && o);
+        if (f) {
+          panel(
+            card,
+            route(f),
+            "<small>" +
+              levels[f.level] +
+              "</small><p>" +
+              f.grade +
+              " · " +
+              tr("Carrying") +
+              " " +
+              f.c +
+              "</p>" +
+              [f.a, f.b].map((i) => row(I[i].title, I[i], "chip")).join(""),
+          );
+          fly(
+            o.p || I[f.a].p.clone().lerp(I[f.b].p, 0.5),
+            o.p
+              ? V(1.6, 2.5, 3.2)
+              : V(2.75, 5.3, 6.2).multiplyScalar(
+                  1 + I[f.a].p.distanceTo(I[f.b].p) / 7,
+                ),
+            true,
+          );
+          return;
+        }
+        fly(o.p, o.s ? V(1.6, 2.5, 3.2) : V(2.75, 5.3, 6.2), true);
+        if (o.model) {
+          panel(
+            card,
+            o.name,
+            '<canvas width=160 height=160 style="transform:scaleY(-1)" id=thumb></canvas><p>' +
+              tr("I’m ") +
+              o.name +
+              tr(". ") +
+              o.desc +
+              "</p>" +
+              o.facts
+                .map(
+                  (x) =>
+                    "<span class=num>" +
+                    x.replace(/[0-9]+(?:[.][0-9]+)?/, "<b>$&</b>") +
+                    "</span>",
+                )
+                .join("") +
+              '<p><a target="_blank" rel="noopener" href="' +
+              o.url +
+              '">' +
+              tr("Apple Taiwan (Chinese) ↗") +
+              "</a></p>" +
+              row("← " + s.title, s),
+          );
+          thumbnail(o);
+          return;
+        }
+        panel(
+          card,
+          "<em>" + pad(s.i + 1) + "</em> " + s.zone + " · " + s.title,
+          "<p>" +
+            tr("I’m ") +
+            s.items[0].name +
+            tr(". ") +
+            s.items[0].desc +
+            "</p>" +
+            s.items.map((x, i) => row(circle[i] + "　" + x.name, x)).join("") +
+            "<p>" +
+            tr("Pairings") +
+            "</p>" +
+            related(s)
+              .map((f) => row(route(f), f, "chip"))
+              .join(""),
+        );
+        s.items.forEach((x, i) => {
+          let a = x.p.clone().add(V(0, x.size * 1.15, 0)),
+            b = a.clone().add(V(0, 0.55, 0)),
+            line = new T.Line(
+              new T.BufferGeometry().setFromPoints([a, b]),
+              new T.LineBasicMaterial({
+                color: coral,
+                depthTest: false,
+                transparent: true,
+              }),
+            );
+          S.add(line);
+          pins.push(line, label(circle[i] + " " + x.name, b, x, "pin"));
+        });
+      };
+      let ray = new T.Raycaster(),
+        down;
+      window.addEventListener(
+        "pointerdown",
+        (e) => {
+          flight = null;
+          down = e.isPrimary ? [e.clientX, e.clientY] : null;
+        },
+        true,
+      );
+      R.domElement.addEventListener("pointerup", (e) => {
+        if (!down || Math.hypot(e.clientX - down[0], e.clientY - down[1]) > 6)
+          return;
+        ray.setFromCamera(
+          new T.Vector2(
+            (e.clientX / innerWidth) * 2 - 1,
+            1 - (e.clientY / innerHeight) * 2,
+          ),
+          K,
+        );
+        for (let h of ray.intersectObjects(hits, false)) {
+          if (!h.object.visible) continue;
+          let d = h.object.userData,
+            obj = d.obj || d.list?.[h.instanceId]?.obj;
+          if (obj) {
+            pick(obj);
+            return;
+          }
+        }
+      });
+      window.onkeydown = (e) => {
+        if (e.key === "Escape") {
+          clear();
+          side.hidden = log.hidden = true;
+          flags[5] = false;
+        }
+        if (e.target.matches("input,select") || !e.key.startsWith("Arrow"))
+          return;
+        let v = new T.Spherical().setFromVector3(
+          K.position.clone().sub(O.target),
+        );
+        v.theta +=
+          e.key === "ArrowLeft" ? -0.12 : e.key === "ArrowRight" ? 0.12 : 0;
+        v.phi += e.key === "ArrowUp" ? -0.1 : e.key === "ArrowDown" ? 0.1 : 0;
+        K.position.setFromSpherical(v).add(O.target);
+        flight = null;
+        dirty = true;
+      };
+      let showLog = () => {};
+      for (let j = 0; j < 10; j++)
+        $("h" + j).onclick = () => {
+          if (j < 4) min = [360, 720, 1080, 1260][j];
+          else {
+            let k = j - 4;
+            flags[k] = !flags[k];
+            paused = flags[3];
+            if (k === 4) {
+              clear();
+              fly(center, flags[k] ? V(0.01, 42, 6) : home());
+            }
+            if (k === 5) {
+              side.hidden = true;
+              log.hidden = !flags[k];
+              if (flags[k]) showLog();
+            }
+          }
+          dirty = true;
+        };
+      let last = "",
+        lastObj;
+      update.push(() => {
+        if (flight) {
+          let { a, b, c, t, start } = flight,
+            x = motion.matches
+              ? 1
+              : Math.min(1, (performance.now() - start) / 800),
+            f = x < 0.5 ? 4 * x ** 3 : 1 - 4 * (1 - x) ** 3;
+          K.position.lerpVectors(a, c, f);
+          O.target.lerpVectors(b, t, f);
+          K.lookAt(O.target);
+          if (x === 1) {
+            flight = null;
+            O.minPolarAngle = flags[4] ? 0 : (25 * P) / 180;
+          }
+        }
+        $("clock").textContent = pad(min / 60) + ":" + pad(min % 60);
+        flags.forEach((v, i) => $("h" + (4 + i)).classList.toggle("on", v));
+        let active = DATA.dayCycle.filter((x) => x[0] <= min).at(-1)[1],
+          s = chosen?.s || chosen;
+        if (last !== active || lastObj !== chosen) {
+          last = active;
+          lastObj = chosen;
+          for (let x of I) {
+            x.tag.element.classList.toggle("on", s === x);
+            x.tag.element.style.opacity = s && s !== x ? 0.54 : 1;
+          }
+          for (let [, m, list] of batches) {
+            list.forEach(({ color, obj }, i) => {
+              if (!obj?.model) return;
+              let c = C(color);
+              if (active.split(" ").includes(obj.id))
+                c.lerp(C("#fcea8b"), 0.22);
+              if (obj === chosen || obj.s === chosen) c.lerp(C(coral), 0.22);
+              m.setColorAt(i, c);
+            });
+            m.instanceColor.needsUpdate = true;
+          }
+        }
+      });
+      function path(a, b) {
+        let q = new Set(graph.keys()),
+          dist = new Map([[a, 0]]),
+          prev = new Map();
+        while (q.size) {
+          let x = [...q].sort(
+            (a, b) => (dist.get(a) ?? Infinity) - (dist.get(b) ?? Infinity),
+          )[0];
+          q.delete(x);
+          if (x === b) break;
+          for (let y of graph.get(x)) {
+            let v = dist.get(x) + x.distanceTo(y);
+            if (v < (dist.get(y) ?? Infinity)) {
+              prev.set(y, x);
+              dist.set(y, v);
+            }
+          }
+        }
+        let p = [b];
+        while (b !== a) p.unshift((b = prev.get(b)));
+        return p;
+      }
+      let people = [],
+        events = [],
+        filter = "",
+        feed;
+      function event(w, i) {
+        events.unshift({
+          f: w.flow,
+          str:
+            pad(min / 60) +
+            ":" +
+            pad(min % 60) +
+            "　" +
+            w.flow.grade +
+            " · " +
+            [tr("Depart"), tr("Arrive"), tr("Handoff")][i] +
+            " " +
+            w.flow.c +
+            " · " +
+            I[w.dir === 1 ? w.flow.b : w.flow.a].title,
+        });
+        events.length = Math.min(events.length, 90);
+        feed?.();
+      }
+      showLog = () => {
+        panel(
+          log,
+          '<span style="color:#418855">● LIVE</span> ' +
+            tr("Campus log"),
+          '<select id=filter><option value="">' +
+            tr("All links") +
+            "</option>" +
+            F.map(
+              (f, i) => '<option value="' + i + '">' + route(f) + "</option>",
+            ).join("") +
+            "</select><div id=feed></div>",
+        );
+        $("filter").value = filter;
+        $("filter").onchange = (e) => {
+          filter = e.target.value;
+          feed();
+        };
+        feed = () => {
+          if (!log.hidden)
+            $("feed").innerHTML =
+              events
+                .filter((x) => !filter || x.f === F[filter])
+                .slice(0, 18)
+                .map((x) => "<p>" + x.str + "</p>")
+                .join("") || tr("Waiting for arrivals…");
+        };
+        feed();
+        log.querySelector(".close").onclick = () => {
+          flags[5] = false;
+          log.hidden = true;
+          dirty = true;
+        };
+      };
+      for (let [i, f] of F.entries()) {
+        let pts = path(I[f.a].nodes[3], I[f.b].nodes[3]),
+          curve = (f.curve = new T.CurvePath());
+        for (let j = 1; j < pts.length; j++)
+          curve.add(new T.LineCurve3(pts[j - 1], pts[j]));
+        let length = (f.length = curve.getLength()),
+          mat = new T.ShaderMaterial({
+            transparent: true,
+            opacity: 0.82,
+            uniforms: {
+              time: uniforms.time,
+              style: { value: 0 },
+              len: { value: length },
+            },
+            vertexShader:
+              "varying vec2 v;void main(){v=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}",
+            fragmentShader:
+              "varying vec2 v;uniform float time,style,len;void main(){float u=v.x*len*5.-time*1.4;if(fract(u)>style)discard;gl_FragColor=vec4(.93,.31,.14,.82);}",
+          });
+        let line = (f.line = mesh(
+          new T.TubeGeometry(curve, Math.ceil(length * 10), 0.035, 6),
+          mat,
+        ));
+        line.position.y = 0.056;
+        line.userData.obj = f;
+        hits.push(line);
+        let badge = new T.SpriteMaterial({
+          map: texture((c) => {
+            c.fillStyle = "white";
+            c.strokeStyle = coral;
+            c.lineWidth = 8;
+            c.beginPath();
+            c.arc(64, 64, 58, 0, P * 2);
+            c.fill();
+            c.stroke();
+            c.fillStyle = ink;
+            c.font = "bold 66px system-ui";
+            c.textAlign = "center";
+            c.fillText(["◫", "▣", "✎", "◎", "♕", "◇", "◉", "▤"][i], 64, 87);
+          }, 128),
+          depthWrite: false,
+        });
+        for (let j = 0; j < Math.min(14, 4 + Math.floor(length / 3)); j++) {
+          let product =
+              I[j % 2 ? f.a : f.b].items[
+                Math.floor(j / 2) % I[j % 2 ? f.a : f.b].items.length
+              ],
+            w = {
+              product,
+              flow: f,
+              phase: random(),
+              p: V(),
+              dir: j % 2 ? -1 : 1,
+              d: random() * length,
+              speed: (i === 1 ? 0.62 : 0.32) + random() * 0.08,
+              wait: 0,
+              color: palette[i % 5],
+              badge: new T.Sprite(badge),
+            };
+          w.nameTag = label(product.name, V(), product, "product");
+          w.bubble = label(tr("Carrying ") + f.c, V(), w);
+          S.add(w.badge);
+          people.push(w);
+        }
+      }
+      let dyn = {},
+        matrix = new T.Matrix4(),
+        root = new T.Matrix4();
+      for (let [k, g] of Object.entries({
+        limb: new T.CapsuleGeometry(0.5, 0.7, 2, 6),
+        head: geos.s,
+        hair: geos.d,
+        box: geos.b,
+        hat: geos.k,
+        wheel: geos.t,
+        shadow: new T.CircleGeometry(0.5, 12).rotateX(-P / 2),
+      })) {
+        let m = (dyn[k] = new T.InstancedMesh(
+          g,
+          k === "shadow"
+            ? new T.MeshBasicMaterial({
+                transparent: true,
+                opacity: 0.22,
+                color: 0,
+              })
+            : solid,
+          people.length * 12,
+        ));
+        m.instanceMatrix.setUsage(T.DynamicDrawUsage);
+        m.frustumCulled = false;
+        m.userData.list = [];
+        S.add(m);
+        if (k !== "shadow") hits.push(m);
+      }
+      function part(w, k, c, x, y, z, a, b = a, d = a, rx = 0, ry = 0) {
+        let m = dyn[k],
+          j = m.count++;
+        matrix
+          .makeRotationFromEuler(new T.Euler(rx, ry, 0))
+          .scale(V(a, b, d))
+          .setPosition(x, y, z)
+          .premultiply(root);
+        m.setMatrixAt(j, matrix);
+        m.setColorAt(j, C(c));
+        m.userData.list[j] = { obj: w };
+      }
+      update.push((dt) => {
+        let s = chosen?.s || chosen,
+          dist = O.getDistance();
+        for (let f of F) {
+          f.line.visible =
+            flags[2] ||
+            chosen === f ||
+            chosen?.flow === f ||
+            s === I[f.a] ||
+            s === I[f.b];
+          f.line.material.uniforms.style.value = motion.matches
+            ? 0.6
+            : { official: 1, thematic: 0.6, pending: 0.3 }[f.level];
+        }
+        legend.hidden = !F.some((f) => f.line.visible);
+        for (let m of Object.values(dyn)) m.count = 0;
+        for (let w of people) {
+          let f = w.flow,
+            angle = 0,
+            bob = 0,
+            step = 0,
+            size = f ? T.MathUtils.clamp(dist / 20, 1, 1.45) : 1.55;
+          if (f) {
+            if (w.wait > 0) {
+              w.wait -= dt;
+              if (w.wait <= 0) {
+                event(w, 2);
+                w.dir *= -1;
+                event(w, 0);
+              }
+            } else {
+              w.d += dt * w.dir * w.speed;
+              if (w.d >= f.length || w.d <= 0) {
+                w.d = T.MathUtils.clamp(w.d, 0, f.length);
+                w.wait = 1.4;
+                event(w, 1);
+              }
+              step = sin(time * 9 + w.phase * 20);
+              bob = Math.abs(step) * 0.012;
+            }
+            let t = w.d / f.length,
+              v = f.curve.getTangent(t).multiplyScalar(w.dir);
+            angle = Math.atan2(v.x, v.z);
+            w.p
+              .copy(f.curve.getPoint(t))
+              .add(V(v.z * 0.065, 0.04, -v.x * 0.065));
+            w.badge.visible = flags[1] && dist < 16 && !chosen?.items;
+            w.badge.scale.setScalar(0.17);
+            w.badge.position.copy(w.p).y += 0.5;
+            w.nameTag.visible = dist < 8 && !chosen;
+            w.nameTag.position.copy(w.p).y += 0.88;
+            w.bubble.visible = flags[0] && dist < 14;
+            w.bubble.position.copy(w.p).y += 0.72;
+          }
+          root
+            .makeRotationY(angle)
+            .scale(V(size, size, size))
+            .setPosition(w.p.x, w.p.y + bob, w.p.z);
+          let skin = "#ffeaca",
+            hair = f ? "#50362d" : "#41394b";
+          part(w, "shadow", ink, 0, 0.004 - bob, 0, 0.19, 1, 0.14);
+          part(w, "limb", w.color, 0, 0.153, 0, 0.108, 0.09, 0.1);
+          w.pose ??= new T.Matrix4();
+          w.pose.copy(root).multiply(matrix.makeTranslation(0, 0.176, 0));
+          part(w, "head", w.color, 0, 0.15, 0.045, 0.14, 0.13, 0.1);
+          for (let j of [-1, 1]) {
+            part(w, "head", cream, j * 0.031, 0.165, 0.09, 0.021);
+            part(
+              w,
+              "limb",
+              ink,
+              j * 0.029,
+              0.061,
+              j * step * 0.025,
+              0.036,
+              0.062,
+              0.036,
+              j * step * 0.55,
+            );
+            part(
+              w,
+              "limb",
+              skin,
+              j * 0.067,
+              0.152,
+              -j * step * 0.022,
+              0.029,
+              0.057,
+              0.029,
+              -j * step * 0.45,
+            );
+          }
+          if (flags[1]) part(w, "box", cream, 0, 0.159, 0.09, 0.11, 0.08, 0.07);
+        }
+        for (let m of Object.values(dyn)) {
+          m.instanceMatrix.needsUpdate = true;
+          if (m.instanceColor) m.instanceColor.needsUpdate = true;
+          m.boundingSphere = null;
+        }
+      });
+      const moving = [];
+      for (let [k, m, list] of batches) {
+        let copies = [];
+        for (let w of people)
+          for (let part of list)
+            if (part.obj === w.product) {
+              let transform = part.m.clone();
+              transform.premultiply(
+                new T.Matrix4().makeTranslation(
+                  ...w.product.p.clone().negate().toArray(),
+                ),
+              );
+              transform.premultiply(
+                new T.Matrix4().makeScale(
+                  ...Array(3).fill(0.205 / w.product.size),
+                ),
+              );
+              copies.push({ w, transform, color: part.color, obj: w.product });
+            }
+        if (!copies.length) continue;
+        let chunk = new T.InstancedMesh(m.geometry, solid, copies.length);
+        chunk.userData.list = copies;
+        chunk.frustumCulled = false;
+        chunk.instanceMatrix.setUsage(T.DynamicDrawUsage);
+        copies.forEach((x, i) => chunk.setColorAt(i, C(x.color)));
+        S.add(chunk);
+        hits.push(chunk);
+        moving.push({ copies, chunk });
+      }
+      update.push(() => {
+        for (let { copies, chunk } of moving) {
+          copies.forEach(({ w, transform }, j) => {
+            matrix.copy(w.pose).multiply(transform);
+            chunk.setMatrixAt(j, matrix);
+          });
+          chunk.instanceMatrix.needsUpdate = true;
+          chunk.boundingSphere = null;
+        }
+      });
+      const haloMap = texture((c) => {
+        let g = c.createRadialGradient(64, 64, 0, 64, 64, 64);
+        g.addColorStop(0, "#ffda88");
+        g.addColorStop(1, "#ffbb4400");
+        c.fillStyle = g;
+        c.fillRect(0, 0, 128, 128);
+      }, 128);
+      const haloMat = new T.MeshBasicMaterial({
+          map: haloMap,
+          transparent: true,
+          depthWrite: false,
+          blending: T.AdditiveBlending,
+        }),
+        halo = [];
+      for (let s of I) {
+        for (let i = 1; i < 12; i += 2) {
+          let p = s.nodes[i];
+          halo.push(
+            new T.PlaneGeometry(0.81, 0.81)
+              .rotateX(-P / 2)
+              .translate(p.x, 0.685, p.z),
+          );
+        }
+      }
+      for (let [, m, list] of batches)
+        for (let part of list)
+          if (part.kind === "g") {
+            let p = V().setFromMatrixPosition(part.m);
+            halo.push(
+              new T.PlaneGeometry(0.56, 0.54).translate(p.x, p.y, p.z + 0.03),
+            );
+          }
+      batch(halo, haloMat);
+      let ridges = [];
+      for (let j = 0; j < 3; j++) {
+        let g = new T.CylinderGeometry(
+            55 + j * 10,
+            55 + j * 10,
+            1,
+            120,
+            1,
+            true,
+          ),
+          a = g.attributes.position;
+        for (let i = 0; i < a.count; i++)
+          a.setY(
+            i,
+            a.getY(i) < 0
+              ? -2
+              : 6 + j * 3 + noise.noise(a.getX(i) * 0.08, a.getZ(i) * 0.08) * 4,
+          );
+        ridges.push(mesh(g, new T.MeshBasicMaterial({ side: T.BackSide })));
+      }
+      update.push(() => {
+        haloMat.opacity = uniforms.uNight.value * 0.91;
+        ridges.forEach((o, j) =>
+          o.material.color
+            .copy(C("#567270"))
+            .lerp(S.fog.color, 0.36 + j * 0.23),
+        );
+      });
+      document.documentElement.lang = en ? "en" : "zh-Hant";
+      div(
+        "mobile",
+        `<style>
+@media(max-width:800px){
+#brand{top:12px;left:12px;padding:10px}#brand strong{font-size:18px}#brand i{width:36px;font-size:24px;line-height:36px}
+#nav{top:86px;left:12px;display:grid}#nav button{padding:5px;font-size:12px}
+#toggle{display:block;right:12px;top:14px;padding:10px 15px}
+#hud{display:grid;grid-template-columns:repeat(2,1fr);top:70px;bottom:auto;right:12px;left:auto;transform:none;padding:7px;max-height:70dvh;overflow:auto}#clock{grid-column:span 2;text-align:center;font-size:20px;padding:5px}#hud button:nth-child(6){margin:0}
+#hud:not(.open){display:none}#side,#card,#log{top:auto;bottom:0;left:0;width:100%;height:52dvh;max-height:100dvh;border-radius:24px 24px 0 0;padding:0 20px 32px}#card{height:34dvh}
+.handle{display:block;position:sticky;top:0;height:26px;touch-action:none;background:linear-gradient(#bbb6ae,#bbb6ae) center/48px 5px no-repeat}
+.tag{font-size:10px;padding:4px 6px;min-height:22px}.pin{font-size:11px}#legend{bottom:36dvh}
+}</style><button id=toggle data-en="◷ Time">◷ Time</button>`,
+      );
+      if (en) $("toggle").textContent = $("toggle").dataset.en;
+      $("toggle").onclick = () => (
+        (dirty = true),
+        hud.classList.toggle("open")
+      );
+      for (let d of [side, log, card])
+        d.addEventListener("pointerdown", (e) => {
+          if (!e.target.matches(".handle")) return;
+          let h = d.offsetHeight,
+            y = e.clientY;
+          e.target.setPointerCapture(e.pointerId);
+          e.target.onpointermove = (a) =>
+            (d.style.height =
+              T.MathUtils.clamp(h + y - a.clientY, 150, innerHeight) + "px");
+          e.target.onpointerup = () => (e.target.onpointermove = null);
+        });
+      function avoid() {
+        for (let s of I)
+          for (let x of s.items)
+            x.badge.visible =
+              O.getDistance() < 16 &&
+              !chosen?.items &&
+              (!chosen?.s || chosen === x);
+
+        let boxes = [
+          card,
+          side,
+          log,
+          hud,
+          $("brand"),
+          $("nav"),
+          $("toggle"),
+          legend,
+        ]
+          .map((d) => d.getBoundingClientRect())
+          .filter((b) => b.width);
+        for (let { o, e, obj } of tags
+          .filter((t) => t.o.visible)
+          .sort((a, b) => score(b) - score(a))) {
+          let p = o.position.clone().project(K),
+            x = ((p.x + 1) * innerWidth) / 2,
+            y = ((1 - p.y) * innerHeight) / 2;
+          e.style.marginTop = "0px";
+          if (!e.dataset.full) e.dataset.full = e.innerHTML;
+          let margin = e.style.visibility === "hidden" ? 8 : 1,
+            ok = false;
+          for (let str of [
+            e.dataset.full,
+            ...(obj.nodes ? ["<b>" + pad(obj.i + 1) + "</b>"] : []),
+          ]) {
+            if (e.innerHTML !== str) e.innerHTML = str;
+            let w = e.offsetWidth / 2,
+              h = e.offsetHeight / 2;
+            for (let dy of obj.nodes
+              ? [0, 30, -30, 56]
+              : obj.model
+                ? [0, -28, 28, -54, 54]
+                : [0]) {
+              let oldY = y;
+              y += dy;
+              if (
+                p.z < 1 &&
+                x > w &&
+                x < innerWidth - w &&
+                y > h &&
+                y < innerHeight - h &&
+                !boxes.some(
+                  (b) =>
+                    x + w + margin > b.left &&
+                    x - w - margin < b.right &&
+                    y + h + margin > b.top &&
+                    y - h - margin < b.bottom,
+                )
+              ) {
+                boxes.push({
+                  left: x - w,
+                  right: x + w,
+                  top: y - h,
+                  bottom: y + h,
+                });
+                e.style.marginTop = dy + "px";
+                ok = true;
+                break;
+              }
+              y = oldY;
+            }
+            if (ok) break;
+          }
+          e.style.visibility = ok ? "visible" : "hidden";
+        }
+        function score(t) {
+          return t.obj.park
+            ? 5
+            : t.obj === chosen
+              ? 5
+              : t.e.classList.contains("pin")
+                ? 6
+                : t.obj.model
+                  ? 2
+                  : t.obj.bio
+                    ? 3
+                    : t.obj.nodes
+                      ? 2
+                      : 1;
+        }
+      }
+      try {
+        if (!localStorage.appleTourEnglishSeen) {
+          help();
+          localStorage.appleTourEnglishSeen = 1;
+        }
+      } catch {
+        help();
+      }
+      let api = "/api/visits",
+        tracking = false;
+      stats = async () => {
+        panel(card, tr("Visits"), "<div id=report>…</div>");
+        let report = $("report");
+        if (!tracking) {
+          report.textContent = tr(
+            "Visitor tracking is not enabled.",
+          );
+          return;
+        }
+        try {
+          let r = await fetch(api, { cache: "no-store" }),
+            data = await r.json();
+          if (!r.ok) throw Error();
+          report.innerHTML =
+            "<small>" +
+            tr("VISITS · BROWSERS · AVG SEC") +
+            "</small>" +
+            data.total
+              .map((x) => "<span class=num><b>" + Number(x) + "</b></span>")
+              .join("") +
+            "<p>" +
+            tr("Taipei · Visits / Unique / Sec") +
+            "</p>" +
+            data.days
+              .map(
+                ([date, ...a]) => "<p>" + date + "　" + a.join(" / ") + "</p>",
+              )
+              .join("");
+        } catch {
+          report.textContent = tr(
+            "Visitor tracking is not enabled.",
+          );
+        }
+      };
+      if (
+        tracking &&
+        location.protocol.startsWith("http") &&
+        crypto.randomUUID
+      ) {
+        let visitor = crypto.randomUUID(),
+          session = crypto.randomUUID(),
+          start = document.hidden ? 0 : Date.now(),
+          ms = 0;
+        try {
+          visitor = localStorage.appleIslesVisitor || visitor;
+          localStorage.appleIslesVisitor = visitor;
+        } catch {}
+        function ping() {
+          if (!tracking) return;
+          let now = Date.now();
+          if (start) ms += now - start;
+          start = document.hidden ? 0 : now;
+          fetch(api, {
+            method: "POST",
+            keepalive: true,
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+              visitor,
+              session,
+              seconds: Math.floor(ms / 1000),
+            }),
+          })
+            .then((r) => {
+              if (r.status === 503 || r.status === 404) tracking = false;
+            })
+            .catch(() => {});
+        }
+        if (start) ping();
+        setInterval(() => {
+          if (!document.hidden) ping();
+        }, 15000);
+        document.addEventListener("visibilitychange", ping);
+        addEventListener("pagehide", ping);
+      }
+      motion.onchange = () => (dirty = true);
+      let prev = 0;
+      function frame(now) {
+        let dt = Math.min(0.08, (now - prev) / 1000);
+        prev = now;
+        if (paused || motion.matches) dt = 0;
+        if (dt) {
+          min = (min + dt * 10) % 1440;
+          time += dt;
+          dirty = true;
+        }
+        O.update();
+        if (dirty || flight) {
+          light();
+          for (let fn of update) fn(dt);
+          sky.position.copy(K.position);
+          R.render(S, K);
+          L.render(S, K);
+          if (typeof avoid === "function") avoid();
+          dirty = false;
+        }
+        requestAnimationFrame(frame);
+      }
+      frame(0);
+      $("load").remove();
+    } catch (e) {
+      $("load").textContent = "Unable to load WebGL or the Three.js CDN · " + e.message;
+      console.error(e);
+    }
+  </script>
+</html>
