@@ -972,6 +972,555 @@ gl_FragColor=vec4(c,1.);
             polygonOffsetFactor: -1,
           }),
         );
+      let geos = {
+          b: new T.BoxGeometry(),
+          r: new RoundedBoxGeometry(1, 1, 1, 2, 0.12),
+          c: new T.CylinderGeometry(0.5, 0.5, 1, 14),
+          k: new T.ConeGeometry(0.5, 1, 12),
+          h: new T.ConeGeometry(0.71, 1, 4).rotateY(P / 4),
+          s: new T.SphereGeometry(0.5, 14, 10),
+          d: new T.SphereGeometry(0.5, 16, 8, 0, 2 * P, 0, P / 2),
+          t: new T.TorusGeometry(0.42, 0.065, 7, 22),
+          i: new T.IcosahedronGeometry(0.5, 1),
+          g: new T.BoxGeometry(),
+          l: new T.SphereGeometry(0.5, 8, 6),
+        },
+        parts = {},
+        base,
+        owner,
+        scale,
+        small = false;
+      const coral = "#db6a41",
+        cream = "#fff5db",
+        ink = "#293642",
+        gold = "#ffbf39",
+        teal = "#39888e",
+        pink = "#f2a9b9",
+        brown = "#ad7151",
+        green = "#87b86b",
+        palette = [coral, teal, "#687ac0", gold, pink];
+      function start(p, obj, size = 1) {
+        base = p;
+        owner = obj;
+        scale = size;
+      }
+      function add(kind, color, x, y, z, w, h = w, d = w, rz = 0, ry = 0) {
+        let m = new T.Matrix4()
+          .makeRotationFromEuler(new T.Euler(0, ry, rz))
+          .scale(
+            V(w, h, d).multiplyScalar(scale * (1 + (random() - 0.5) * 0.0144)),
+          )
+          .setPosition(base.clone().addScaledVector(V(x, y, z), scale));
+        (parts[(small ? "_" : "") + kind] ??= []).push({
+          kind,
+          m,
+          color,
+          obj: owner,
+        });
+      }
+      function model(type, a, o) {
+        const B = (...p) => add("r", ...p),
+          ball = (...p) => add("s", ...p),
+          metal = "#d6dce3",
+          dark = "#202837",
+          blue = "#66bde1",
+          mint = "#61c8ad";
+        add("c", cream, 0, 0.07, 0, 1.03, 0.13, 1.03);
+        add("c", a, 0, 0.145, 0, 0.98, 0.035, 0.98);
+        function display(x, y, z, w, h, c = a) {
+          B(metal, x, y, z, w, h, 0.105);
+          B(dark, x, y, z + 0.04, w * 0.96, h * 0.97, 0.07);
+          B(c, x, y, z + 0.072, w * 0.88, h * 0.89, 0.028);
+          ball(
+            "#ffd680",
+            x + w * 0.14,
+            y + h * 0.17,
+            z + 0.089,
+            w * 0.28,
+            w * 0.28,
+            0.021,
+          );
+          ball(
+            teal,
+            x - w * 0.08,
+            y - h * 0.19,
+            z + 0.092,
+            w * 0.69,
+            h * 0.39,
+            0.022,
+          );
+          ball(
+            "#84e0ca",
+            x + w * 0.16,
+            y - h * 0.27,
+            z + 0.097,
+            w * 0.5,
+            h * 0.22,
+            0.02,
+          );
+        }
+        function keys() {
+          B(metal, 0, 0.22, 0.07, 0.98, 0.105, 0.62);
+          for (let j = 0; j < 4; j++)
+            for (let k = -4; k <= 4; k++)
+              B(dark, k * 0.094, 0.28, -0.17 + j * 0.077, 0.078, 0.025, 0.06);
+          B("#acb7c5", 0, 0.279, 0.26, 0.32, 0.01, 0.17);
+        }
+        switch (type) {
+          case "laptop":
+            keys();
+            display(0, 0.61, -0.22, 1.01, 0.69);
+            break;
+          case "keyboard":
+            keys();
+            display(0, 0.6, -0.19, 0.9, 0.65, blue);
+            break;
+          case "monitor":
+          case "desktop":
+            B(metal, 0, 0.21, 0, 0.55, 0.08, 0.37);
+            B(metal, 0, 0.4, 0, 0.19, 0.37, 0.09);
+            display(0, 0.81, 0, 1.15, 0.78, type === "desktop" ? mint : a);
+            B(type === "desktop" ? a : metal, 0, 0.46, 0.07, 1.12, 0.09, 0.055);
+            break;
+          case "studio":
+          case "box":
+          case "tv": {
+            let h = type === "studio" ? 0.64 : 0.33;
+            B(type === "tv" ? dark : metal, 0, 0.17 + h / 2, 0, 0.87, h, 0.78);
+            B(ink, -0.17, 0.17 + h * 0.48, 0.396, 0.28, 0.035, 0.02);
+            ball(cream, 0.25, 0.17 + h * 0.48, 0.397, 0.036);
+            if (type === "tv") {
+              B(metal, 0.3, 0.49, 0.33, 0.17, 0.68, 0.12, -0.22);
+              ball(ink, 0.34, 0.67, 0.4, 0.14, 0.14, 0.04);
+            }
+            break;
+          }
+          case "duo":
+            display(-0.25, 0.71, 0, 0.49, 1.05, blue);
+            display(0.25, 0.71, 0, 0.49, 1.05, "#ae91de");
+            break;
+          case "phone":
+          case "pad":
+            display(0, 0.72, 0, type === "pad" ? 0.79 : 0.55, 1.08);
+            B(ink, 0, 1.18, 0.099, 0.16, 0.04, 0.023);
+            break;
+          case "camera":
+            B(coral, 0, 0.72, 0, 0.6, 1.1, 0.14);
+            B("#f4965d", 0, 1.055, 0.074, 0.56, 0.38, 0.1);
+            for (let [x, y] of [
+              [-0.155, 1.14],
+              [-0.155, 0.975],
+              [0.009, 1.05],
+            ]) {
+              ball(metal, x, y, 0.129, 0.17, 0.17, 0.05);
+              ball(ink, x, y, 0.15, 0.14, 0.14, 0.057);
+              ball(blue, x + 0.025, y + 0.024, 0.176, 0.04);
+            }
+            break;
+          case "watch":
+          case "ultra":
+            B(type === "ultra" ? coral : a, 0, 0.75, 0, 0.44, 1.16, 0.2);
+            B(metal, 0, 0.75, 0.08, 0.69, 0.79, 0.25);
+            B(ink, 0, 0.75, 0.19, 0.62, 0.71, 0.12);
+            for (let j = 0; j < 3; j++)
+              add(
+                "t",
+                [pink, gold, mint][j],
+                0,
+                0.75,
+                0.258,
+                0.56 - 0.13 * j,
+                0.56 - 0.13 * j,
+                0.36,
+              );
+            ball(coral, 0.36, 0.85, 0.09, 0.11);
+            break;
+          case "vision":
+            add("t", metal, 0, 0.63, -0.04, 1, 0.91, 0.49, P / 2);
+            B(cream, 0, 0.7, 0.16, 1.08, 0.59, 0.43);
+            B("#313752", 0, 0.7, 0.3, 1.04, 0.55, 0.33);
+            ball("#737caa", 0, 0.79, 0.46, 0.75, 0.19, 0.025);
+            ball(cream, 0, 0.405, 0.37, 0.2);
+            break;
+          case "max":
+            add("t", metal, 0, 0.82, 0, 1.04, 1.15, 0.95);
+            for (let x of [-0.39, 0.39]) {
+              B(a, x, 0.52, 0, 0.29, 0.6, 0.47);
+              B(ink, x * 0.69, 0.52, 0, 0.13, 0.53, 0.4);
+            }
+            break;
+          case "buds":
+          case "probuds":
+            B(cream, 0, 0.4, 0, 0.86, 0.45, 0.49);
+            for (let x of [-0.22, 0.22]) {
+              B(cream, x, 0.79, 0, 0.13, 0.49, 0.15);
+              ball(cream, x, 1.03, 0, 0.38, 0.33, 0.31);
+              ball(ink, x, 1.055, 0.137, 0.17, 0.1, 0.05);
+            }
+            break;
+          case "mini":
+          case "pod": {
+            let h = type === "mini" ? 0.77 : 1.04;
+            for (let j = 0; j < 12; j++)
+              add(
+                "c",
+                j % 2 ? "#445569" : "#586a78",
+                0,
+                0.2 + (j * h) / 12,
+                0,
+                0.78 + 0.11 * sin((j * P) / 11),
+                h / 12 + 0.003,
+              );
+            add("c", dark, 0, h + 0.17, 0, 0.76, 0.05);
+            add("c", pink, 0, h + 0.2, 0, 0.36, 0.02);
+            break;
+          }
+          case "pencil":
+          case "pen":
+            for (let j = -1; j < 2; j++) {
+              B(j ? cream : a, j * 0.2, 0.77, 0, 0.125, 1.05, 0.13, -0.21 * j);
+              add("k", cream, j * 0.33, 1.35, 0, 0.12, 0.19, 0.12, -0.21 * j);
+            }
+            break;
+          case "tag":
+            ball(metal, 0, 0.66, 0, 1, 1, 0.34);
+            ball(cream, 0, 0.66, 0.08, 0.89, 0.89, 0.29);
+            add("t", a, 0, 0.66, 0.23, 0.52);
+            ball(a, 0, 0.66, 0.23, 0.15);
+            break;
+          default: {
+            B(a, 0, 0.67, 0, 0.98, 0.98, 0.32);
+            if (type === "music") {
+              for (let x of [-0.16, 0.16]) {
+                ball(cream, x - 0.06, 0.48 + x * 0.45, 0.19, 0.22, 0.17, 0.07);
+                B(cream, x, 0.7 + x * 0.45, 0.19, 0.061, 0.45, 0.04);
+              }
+              B(cream, 0, 0.93, 0.19, 0.39, 0.09, 0.05, 0.36);
+            } else if (type === "cloud") {
+              for (let x of [-0.19, 0, 0.19])
+                ball(cream, x, x ? 0.63 : 0.73, 0.18, 0.34, 0.35, 0.13);
+            } else if (type === "film") {
+              add("h", cream, 0.04, 0.67, 0.19, 0.5, 0.48, 0.1, -P / 2);
+            } else if (type === "book") {
+              for (let x of [-0.17, 0.17])
+                B(cream, x, 0.69, 0.19, 0.31, 0.47, 0.06);
+            } else if (type === "home") {
+              B(cream, 0, 0.63, 0.18, 0.5, 0.4, 0.06);
+              add("h", cream, 0, 0.95, 0.2, 0.72, 0.3, 0.12);
+              B(a, 0, 0.56, 0.22, 0.13, 0.26, 0.04);
+            } else if (type === "wallet") {
+              for (let j = 0; j < 3; j++)
+                B(
+                  [gold, mint, dark][j],
+                  0,
+                  0.83 - j * 0.13,
+                  0.18 + j * 0.035,
+                  0.68,
+                  0.32,
+                  0.05,
+                );
+            } else if (type === "game") {
+              B(cream, 0, 0.68, 0.2, 0.68, 0.34, 0.12);
+              for (let x of [-0.18, 0.18]) ball(ink, x, 0.68, 0.26, 0.1);
+            } else if (type === "store") {
+              for (let x of [-1, 1])
+                B(cream, x * 0.13, 0.69, 0.2, 0.08, 0.63, 0.06, x * 0.48);
+              B(cream, 0, 0.56, 0.2, 0.65, 0.08, 0.06);
+            } else
+              for (let j = 0; j < 3; j++)
+                add(
+                  "t",
+                  [cream, gold, teal][j],
+                  0,
+                  0.67,
+                  0.19,
+                  0.75 - j * 0.2,
+                  0.75 - j * 0.2,
+                  0.41,
+                );
+          }
+        }
+        for (let x of [-0.075, 0.075]) ball(ink, x, 0.085, 0.513, 0.047);
+      }
+      function tree(n) {
+        add("c", brown, 0, 0.32, 0, 0.1, 0.62);
+        if (n % 3 === 0)
+          for (let j = 0; j < 3; j++)
+            add(
+              "k",
+              ["#498271", "#72a563", green][j],
+              0,
+              0.54 + j * 0.21,
+              0,
+              0.66 - j * 0.12,
+              0.58,
+            );
+        else
+          for (let j = 0; j < 4; j++)
+            add(
+              "s",
+              n % 3 === 1
+                ? [pink, "#ffced2"][j % 2]
+                : [green, "#a4ce76"][j % 2],
+              cos(j * 2) * 0.14,
+              0.64 + j * 0.082,
+              sin(j * 2) * 0.13,
+              0.49,
+              0.55,
+              0.49,
+            );
+      }
+      for (let s of I) {
+        let size = 0.62 - (0.16 * (s.items.length - 3)) / 4;
+        s.items.forEach((o, j) => {
+          o.s = s;
+          let spot = [
+            V(0, 0, -0.48),
+            V(-0.75, 0, 0.52),
+            V(0.75, 0, 0.52),
+            V(0, 0, 0.95),
+            V(-1, 0, -0.29),
+            V(1, 0, -0.29),
+          ];
+          if (s.items.length === 7)
+            spot = [
+              V(0, 0, -0.37),
+              ...Array.from({ length: 6 }, (_, k) =>
+                V(
+                  1.08 * cos((k * P) / 3 + P / 6),
+                  0,
+                  1.08 * sin((k * P) / 3 + P / 6),
+                ),
+              ),
+            ];
+          o.p = s.p.clone().add(spot[j]);
+          o.size = j ? size : 1.15;
+          start(o.p, o, o.size);
+          model(o.model, palette[(s.i + j) % 5], o);
+          o.badge = label(
+            o.name,
+            o.p.clone().add(V(0, o.size * 1.47 + 0.12, 0)),
+            o,
+            "product",
+          );
+          o.badge.visible = false;
+        });
+        for (let j = 0; j < 6; j++) {
+          let a = (j * P) / 3 + P / 6;
+          start(s.nodes[j * 2 + 1], s);
+          add("c", ink, 0, 0.19, 0, 0.032, 0.4);
+          add("l", cream, 0, 0.41, 0, 0.115);
+          if (j !== 1) {
+            start(
+              s.p.clone().add(V(cos(a - 0.18) * 1.47, 0, sin(a - 0.18) * 1.47)),
+              s,
+              0.62 + random() * 0.29,
+            );
+            tree(s.i);
+          }
+          small = true;
+          start(
+            s.p.clone().add(V(cos(a + 0.21) * 1.48, 0, sin(a + 0.21) * 1.48)),
+            s,
+          );
+          add("s", green, 0, 0.11, 0, 0.29, 0.23, 0.29);
+          add("s", gold, 0, 0.21, 0, 0.08);
+          small = false;
+        }
+      }
+      for (let [x, z] of [
+        [-10, -7],
+        [10, 2],
+        [-6, 6],
+        [6, 6],
+        [12, -10],
+      ]) {
+        start(V(x, -0.18, z));
+        add("s", "#e9ce92", 0, 0, 0, 2, 0.58, 1.6);
+        add("s", green, 0, 0.12, 0, 1.72, 0.5, 1.38);
+        if (x === 10) {
+          for (let i = 0; i < 5; i++)
+            add(
+              "c",
+              i % 2 ? coral : cream,
+              0,
+              0.45 + i * 0.29,
+              0,
+              0.61 - i * 0.05,
+              0.31,
+            );
+          add("k", coral, 0, 1.98, 0, 0.77, 0.48);
+        } else tree(Math.abs(x));
+      }
+      for (let [x, z] of [
+        [4, 4],
+        [-8, 3],
+        [9, -7],
+        [-10, -3],
+      ]) {
+        start(V(x, -0.14, z));
+        add("r", coral, 0, 0.04, 0, 0.83, 0.18, 0.34);
+        add("c", brown, 0, 0.49, 0, 0.036, 0.95);
+        add("k", cream, 0, 0.59, 0, 0.61, 0.74, 0.09);
+      }
+      let solid = std("white", { roughness: 0.78 }),
+        batches = [];
+      for (let [k, list] of Object.entries(parts)) {
+        let kind = list[0].kind,
+          m = new T.InstancedMesh(
+            geos[kind],
+            "gl".includes(kind) ? glow : solid,
+            list.length,
+          );
+        list.forEach(({ m: a, color }, i) => {
+          m.setMatrixAt(i, a);
+          m.setColorAt(i, C(color));
+        });
+        m.userData.list = list;
+        m.castShadow = m.receiveShadow = true;
+        S.add(m);
+        hits.push(m);
+        batches.push([k, m, list]);
+      }
+      let noise = new SimplexNoise({ random }),
+        land = new T.PlaneGeometry(170, 170, 160, 160).rotateX(-P / 2),
+        pos = land.attributes.position,
+        colors = [];
+      function height(x, z) {
+        let r = Math.hypot(x, z);
+        return (
+          Math.floor(
+            (-1.7 +
+              T.MathUtils.smoothstep(r, 16, 44) *
+                (10 +
+                  noise.noise(x / 10, z / 10) * 6 +
+                  noise.noise(x / 4, z / 4) * 1.7) *
+                (z > 0 ? 0.35 : 1)) *
+              3,
+          ) / 3
+        );
+      }
+      for (let i = 0; i < pos.count; i++) {
+        let h = height(pos.getX(i), pos.getZ(i));
+        pos.setY(i, h);
+        colors.push(
+          ...C(
+            h < 0
+              ? "#8fb3ad"
+              : h < 0.5
+                ? "#d9c9a3"
+                : h < 3
+                  ? "#aec493"
+                  : h < 6
+                    ? "#a3b986"
+                    : h < 10
+                      ? "#6f8a62"
+                      : "#b2a38d",
+          ).toArray(),
+        );
+      }
+      land.setAttribute("color", new T.Float32BufferAttribute(colors, 3));
+      mesh(land, std("white", { flatShading: true, vertexColors: true }));
+      for (let g of [geos.k, geos.i]) {
+        let m = new T.InstancedMesh(
+          g,
+          std("white", { flatShading: true }),
+          mobile() ? 600 : 2100,
+        );
+        for (let i = 0; i < m.count; i++) {
+          let a = random() * 2 * P,
+            r = 16 + random() * 36,
+            x = r * cos(a),
+            z = r * sin(a),
+            h = height(x, z),
+            w = 0.5 + random();
+          m.setMatrixAt(
+            i,
+            new T.Matrix4()
+              .makeScale(w, w * 1.7, w)
+              .setPosition(x, h > 0 ? h + w * 0.42 : -4, z),
+          );
+          m.setColorAt(i, C(["#638f75", "#87ab6b", "#50857b"][i % 3]));
+        }
+        S.add(m);
+      }
+      let clouds = [];
+      for (let j = 0; j < 12; j++)
+        for (let k = -2; k <= 2; k++)
+          clouds.push(
+            new T.SphereGeometry(2.6 - Math.abs(k) * 0.6, 10, 8).translate(
+              j * 9 - 54 + k * 1.6,
+              11 + (j % 4) * 2,
+              -29 - (j % 3) * 9,
+            ),
+          );
+      let cloud = batch(clouds, std("white"));
+      update.push(() => {
+        cloud.position.x = ((time * 0.22 + 54) % 108) - 54;
+        for (let [k, m] of batches)
+          if (k.startsWith("_")) m.visible = O.getDistance() < 26;
+      });
+      const haloMap = texture((c) => {
+        let g = c.createRadialGradient(64, 64, 0, 64, 64, 64);
+        g.addColorStop(0, "#ffda88");
+        g.addColorStop(1, "#ffbb4400");
+        c.fillStyle = g;
+        c.fillRect(0, 0, 128, 128);
+      }, 128);
+      const haloMat = new T.MeshBasicMaterial({
+          map: haloMap,
+          transparent: true,
+          depthWrite: false,
+          blending: T.AdditiveBlending,
+        }),
+        halo = [];
+      for (let s of I) {
+        for (let i = 1; i < 12; i += 2) {
+          let p = s.nodes[i];
+          halo.push(
+            new T.PlaneGeometry(0.81, 0.81)
+              .rotateX(-P / 2)
+              .translate(p.x, 0.685, p.z),
+          );
+        }
+      }
+      for (let [, m, list] of batches)
+        for (let part of list)
+          if (part.kind === "g") {
+            let p = V().setFromMatrixPosition(part.m);
+            halo.push(
+              new T.PlaneGeometry(0.56, 0.54).translate(p.x, p.y, p.z + 0.03),
+            );
+          }
+      batch(halo, haloMat);
+      let ridges = [];
+      for (let j = 0; j < 3; j++) {
+        let g = new T.CylinderGeometry(
+            55 + j * 10,
+            55 + j * 10,
+            1,
+            120,
+            1,
+            true,
+          ),
+          a = g.attributes.position;
+        for (let i = 0; i < a.count; i++)
+          a.setY(
+            i,
+            a.getY(i) < 0
+              ? -2
+              : 6 + j * 3 + noise.noise(a.getX(i) * 0.08, a.getZ(i) * 0.08) * 4,
+          );
+        ridges.push(mesh(g, new T.MeshBasicMaterial({ side: T.BackSide })));
+      }
+      update.push(() => {
+        haloMat.opacity = uniforms.uNight.value * 0.91;
+        ridges.forEach((o, j) =>
+          o.material.color
+            .copy(C("#567270"))
+            .lerp(S.fog.color, 0.36 + j * 0.23),
+        );
+      });
       motion.onchange = () => (dirty = true);
       let prev = 0;
       function frame(now) {
