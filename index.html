@@ -83,8 +83,22 @@
     }
   </script>
   <script type="module">
-    const en = new URLSearchParams(location.search).get("lang") === "en",
+    const language = new URLSearchParams(location.search).get("lang"),
+      en =
+        language === "en" ||
+        (!language && location.pathname.endsWith("/en.html")),
       tr = (s) => s.split("|")[+en] || s.split("|")[0];
+    if (!en) {
+      document.title = "Apple Park · 產品群島";
+      document.getElementById("load").innerHTML =
+        "<strong>APPLE PARK</strong>正在組合產品群島…";
+    }
+    if (en) {
+      document.title = "Apple Park · Campus Explorer";
+      document.documentElement.lang = "en";
+      document.getElementById("load").innerHTML =
+        "<strong>APPLE PARK</strong>Building the campus…";
+    }
     const DATA = {
       city: "果嶼|Orchard",
       islands: [
@@ -693,8 +707,7 @@
         center = V(0, 0.65, 1.05),
         motion = matchMedia("(prefers-reduced-motion: reduce)");
       if (en)
-        $("load").innerHTML =
-          "<strong>APPLE PARK</strong>Assembling product islands…";
+        $("load").innerHTML = "<strong>APPLE PARK</strong>Building the campus…";
       let dirty = true,
         time = 0,
         min = 600,
@@ -1647,9 +1660,9 @@ gl_FragColor=vec4(c,1.);
       div(
         "brand",
         '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 80"><rect width="80" height="80" rx="23" fill="#c7ebed"/><ellipse cx="40" cy="53" rx="39" ry="23" fill="#82bb64"/><ellipse cx="40" cy="43" rx="30" ry="17" fill="none" stroke="#296573" stroke-width="12"/><ellipse cx="40" cy="39" rx="30" ry="17" fill="none" stroke="white" stroke-width="12"/><ellipse cx="40" cy="35" rx="30" ry="17" fill="none" stroke="#345b71" stroke-width="7"/><ellipse cx="40" cy="35" rx="30" ry="17" fill="none" stroke="#96c7db" stroke-width="5" stroke-dasharray="5 2"/><ellipse cx="40" cy="37" rx="18" ry="8" fill="#89bf62"/><ellipse cx="40" cy="39" rx="9" ry="4" fill="#58bdc8"/><g fill="#388561"><circle cx="15" cy="55" r="7"/><circle cx="64" cy="58" r="8"/><circle cx="26" cy="63" r="5"/></g><circle fill="#ffca58" cx="61" cy="10" r="6"/></svg><div><small>APPLE PARK · ' +
-          tr("政策島|POLICY ISLES") +
+          tr("政策島|3D TOUR") +
           "</small><strong>" +
-          tr("園區漫遊|Campus Walk") +
+          tr("園區漫遊|Campus Explorer") +
           "</strong></div>",
       );
       div(
@@ -1676,7 +1689,7 @@ gl_FragColor=vec4(c,1.);
               "◓ 黃昏|Dusk",
               "☾ 夜晚|Night",
               "♙ 名牌|Names",
-              "♧ 搬運|Carry",
+              "♧ 搬運|Cargo",
               "⌁ 協作線|Links",
               "Ⅱ 暫停|Pause",
               "⊞ 鳥瞰|Aerial",
@@ -1767,7 +1780,7 @@ gl_FragColor=vec4(c,1.);
           side,
           tr("探索群島|Explore"),
           '<input id=query placeholder="' +
-            tr("搜尋區域或產品|Find a product") +
+            tr("搜尋區域或產品|Search areas and products") +
             '">' +
             btn("產品系列|Products", "topics") +
             btn("協作關係|Links", "links") +
@@ -1805,7 +1818,7 @@ gl_FragColor=vec4(c,1.);
                         " · " +
                         s.title +
                         "</summary>" +
-                        row(tr("前往島嶼|Visit island") + " ↗", s) +
+                        row(tr("前往島嶼|Explore this area") + " ↗", s) +
                         items +
                         "</details>"
                     : "";
@@ -1838,9 +1851,9 @@ gl_FragColor=vec4(c,1.);
         side.hidden = true;
         panel(
           card,
-          tr("探索 Apple Park|Welcome"),
+          tr("探索 Apple Park|Explore Apple Park"),
           tr(
-            "<p>① 拖曳旋轉、滾輪縮放。手機用一指平移，雙指旋轉或縮放。</p><p>② 點島名看產品系列，再點名牌閱讀自我介紹。</p><p>③ 打開協作線，跟著產品探索搭配情境。</p>|<p>① Drag to orbit and scroll to zoom. On touch screens pan with one finger and rotate or pinch with two.</p><p>② Pick an island, then a product label.</p><p>③ Turn on links to follow product pairings.</p>",
+            "<p>① 拖曳旋轉、滾輪縮放。手機用一指平移，雙指旋轉或縮放。</p><p>② 點島名看產品系列，再點名牌閱讀自我介紹。</p><p>③ 打開協作線，跟著產品探索搭配情境。</p>|<p>① Drag to orbit and scroll to zoom. On touch screens pan with one finger and rotate or pinch with two.</p><p>② Select a campus area, then choose a product to meet it.</p><p>③ Turn on links to follow product pairings.</p>",
           ) +
             btn("參訪紀錄|Visitor stats", "stats") +
             "<p>" +
@@ -1968,7 +1981,7 @@ gl_FragColor=vec4(c,1.);
               '<p><a target="_blank" rel="noopener" href="' +
               o.url +
               '">' +
-              tr("Apple 台灣產品頁 ↗|Apple Taiwan ↗") +
+              tr("Apple 台灣產品頁 ↗|Apple Taiwan (Chinese) ↗") +
               "</a></p>" +
               row("← " + s.title, s),
           );
@@ -2165,7 +2178,7 @@ gl_FragColor=vec4(c,1.);
         panel(
           log,
           '<span style="color:#418855">● LIVE</span> ' +
-            tr("城市日誌|City log"),
+            tr("城市日誌|Campus log"),
           '<select id=filter><option value="">' +
             tr("全部路線|All links") +
             "</option>" +
@@ -2547,6 +2560,7 @@ gl_FragColor=vec4(c,1.);
           $("brand"),
           $("nav"),
           $("toggle"),
+          $("language"),
           legend,
         ]
           .map((d) => d.getBoundingClientRect())
@@ -2705,6 +2719,86 @@ gl_FragColor=vec4(c,1.);
         document.addEventListener("visibilitychange", ping);
         addEventListener("pagehide", ping);
       }
+      div(
+        "language",
+        `<style>
+#language{position:fixed;top:22px;right:22px;display:flex;gap:3px;align-items:center;padding:4px;background:#fffcf4f5;box-shadow:0 4px 16px #40281021;border:1px solid #fff;border-radius:24px;z-index:6;backdrop-filter:blur(16px)}
+#language button{min-width:50px;min-height:40px;padding:6px 12px;font-size:14px;border-radius:20px}
+#language button[aria-pressed=true]{background:#214c49;color:white;cursor:default}
+@media(min-width:801px){#side,#log{top:85px;max-height:calc(100dvh - 210px)}}
+@media(max-width:800px){#language{right:12px;top:14px;padding:2px}#language button{min-width:41px;padding:6px 8px;font-size:13px}#toggle{top:75px}#hud{top:126px;max-height:calc(100dvh - 142px)}#brand{max-width:calc(100vw - 128px);gap:6px;padding:8px}#brand small{font-size:9px;letter-spacing:1px}#brand strong{font-size:clamp(13px,4.2vw,18px)}}
+@media(max-width:355px){#brand svg{width:26px;height:26px}#brand small{letter-spacing:0}}
+</style><button lang="zh-Hant" aria-label="繁體中文" aria-pressed="${!en}">中文</button><button lang="en" aria-label="English" aria-pressed="${en}">EN</button>`,
+      );
+      const switcher = $("language");
+      switcher.setAttribute("role", "group");
+      switcher.setAttribute("aria-label", tr("切換語言|Language"));
+      const stateKey = "applePark.switch";
+      switcher.onclick = (e) => {
+        if (
+          !e.target.matches("button") ||
+          e.target.getAttribute("aria-pressed") === "true"
+        )
+          return;
+        const next = new URL(location.href);
+        next.searchParams.set("lang", e.target.lang === "en" ? "en" : "zh");
+        const selection = chosen?.id ?? chosen?.i ?? null;
+        const view = card.hidden
+          ? ""
+          : card.querySelector("#report")
+            ? "stats"
+            : card.querySelector("#stats")
+              ? "help"
+              : chosen
+                ? "product"
+                : "park";
+        try {
+          sessionStorage.setItem(
+            stateKey,
+            JSON.stringify({
+              url: next.href,
+              selection,
+              view,
+              links: F.indexOf(chosen?.flow || chosen),
+              tab,
+              list: !side.hidden,
+              flags,
+              min,
+              position: K.position.toArray(),
+              target: O.target.toArray(),
+            }),
+          );
+        } catch {}
+        location.assign(next.href);
+      };
+      try {
+        const saved = JSON.parse(sessionStorage.getItem(stateKey));
+        sessionStorage.removeItem(stateKey);
+        if (saved?.url === location.href) {
+          clear();
+          min = saved.min;
+          tab = saved.tab;
+          if (saved.view === "park") pick(park);
+          if (saved.view === "help") help();
+          if (saved.view === "stats") stats();
+          if (saved.view === "product")
+            pick(
+              F[saved.links] ||
+                I[saved.selection] ||
+                I.flatMap((s) => s.items).find((x) => x.id === saved.selection),
+            );
+          if (saved.list) listing();
+          flags = saved.flags;
+          paused = flags[3];
+          if (flags[5]) showLog();
+          flight = null;
+          O.minPolarAngle = flags[4] ? 0 : (25 * P) / 180;
+          K.position.fromArray(saved.position);
+          O.target.fromArray(saved.target);
+          K.lookAt(O.target);
+          dirty = true;
+        }
+      } catch {}
       motion.onchange = () => (dirty = true);
       let prev = 0;
       function frame(now) {
@@ -2731,7 +2825,10 @@ gl_FragColor=vec4(c,1.);
       frame(0);
       $("load").remove();
     } catch (e) {
-      $("load").textContent = "WebGL / CDN 初始化失敗 · " + e.message;
+      $("load").textContent =
+        tr(
+          "WebGL / CDN 初始化失敗 · |Unable to load WebGL or the Three.js CDN · ",
+        ) + e.message;
       console.error(e);
     }
   </script>

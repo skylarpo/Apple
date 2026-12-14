@@ -3,7 +3,7 @@
   <meta charset="utf-8" /><meta
     name="viewport"
     content="width=device-width,initial-scale=1"
-  /><title>Apple Park | Interactive Campus Tour</title
+  /><title>Apple Park · Campus Explorer</title
   ><meta property="og:image" content="/preview-en.png" /><link
     rel="icon"
     href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2080%2080%22%3E%3Crect%20width%3D%2280%22%20height%3D%2280%22%20rx%3D%2223%22%20fill%3D%22%23c7ebed%22%2F%3E%3Cellipse%20cx%3D%2240%22%20cy%3D%2253%22%20rx%3D%2239%22%20ry%3D%2223%22%20fill%3D%22%2382bb64%22%2F%3E%3Cellipse%20cx%3D%2240%22%20cy%3D%2243%22%20rx%3D%2230%22%20ry%3D%2217%22%20fill%3D%22none%22%20stroke%3D%22%23296573%22%20stroke-width%3D%2212%22%2F%3E%3Cellipse%20cx%3D%2240%22%20cy%3D%2239%22%20rx%3D%2230%22%20ry%3D%2217%22%20fill%3D%22none%22%20stroke%3D%22white%22%20stroke-width%3D%2212%22%2F%3E%3Cellipse%20cx%3D%2240%22%20cy%3D%2235%22%20rx%3D%2230%22%20ry%3D%2217%22%20fill%3D%22none%22%20stroke%3D%22%23345b71%22%20stroke-width%3D%227%22%2F%3E%3Cellipse%20cx%3D%2240%22%20cy%3D%2235%22%20rx%3D%2230%22%20ry%3D%2217%22%20fill%3D%22none%22%20stroke%3D%22%2396c7db%22%20stroke-width%3D%225%22%20stroke-dasharray%3D%225%202%22%2F%3E%3Cellipse%20cx%3D%2240%22%20cy%3D%2237%22%20rx%3D%2218%22%20ry%3D%228%22%20fill%3D%22%2389bf62%22%2F%3E%3Cellipse%20cx%3D%2240%22%20cy%3D%2239%22%20rx%3D%229%22%20ry%3D%224%22%20fill%3D%22%2358bdc8%22%2F%3E%3Cg%20fill%3D%22%23388561%22%3E%3Ccircle%20cx%3D%2215%22%20cy%3D%2255%22%20r%3D%227%22%2F%3E%3Ccircle%20cx%3D%2264%22%20cy%3D%2258%22%20r%3D%228%22%2F%3E%3Ccircle%20cx%3D%2226%22%20cy%3D%2263%22%20r%3D%225%22%2F%3E%3C%2Fg%3E%3Ccircle%20fill%3D%22%23ffca58%22%20cx%3D%2261%22%20cy%3D%2210%22%20r%3D%226%22%2F%3E%3C%2Fsvg%3E"
@@ -83,210 +83,222 @@
     }
   </script>
   <script type="module">
-    const en = true,
+    const language = new URLSearchParams(location.search).get("lang"),
+      en = language === "en" || !language,
       tr = (s) => s.split("|")[+en] || s.split("|")[0];
+    if (!en) {
+      document.title = "Apple Park · 產品群島";
+      document.getElementById("load").innerHTML =
+        "<strong>APPLE PARK</strong>正在組合產品群島…";
+    }
+    if (en) {
+      document.title = "Apple Park · Campus Explorer";
+      document.documentElement.lang = "en";
+      document.getElementById("load").innerHTML =
+        "<strong>APPLE PARK</strong>Building the campus…";
+    }
     const DATA = {
-      city: "Orchard",
+      city: "果嶼|Orchard",
       islands: [
         {
           q: 0,
           r: -2,
-          title: "Services",
+          title: "雲端服務|Services",
           i: 0,
           items: [
             {
               id: "0-0",
               name: "iCloud+",
               model: "cloud",
-              desc: "I keep photos and files in sync across devices.",
-              facts: ["Storage", "Privacy"],
+              desc: "讓你的照片和檔案在不同裝置間保持同步。|I keep photos and files in sync across devices.",
+              facts: ["儲存空間|Storage", "隱私保護|Privacy"],
               url: "https://www.apple.com/tw/icloud/",
             },
             {
               id: "0-1",
               name: "Apple Pay",
               model: "wallet",
-              desc: "I handle checkout in shops and online.",
-              facts: ["Contactless", "In-app"],
+              desc: "我能在結帳時替你付款，從街角小店到線上購物都用得上。|I handle checkout in shops and online.",
+              facts: ["感應支付|Contactless", "App 內付款|In-app"],
               url: "https://www.apple.com/tw/apple-pay/",
             },
             {
               id: "0-2",
               name: "App Store",
               model: "store",
-              desc: "I help you discover games and tools.",
-              facts: ["Discovery", "Downloads"],
+              desc: "我把遊戲和實用工具分門別類，讓你輕鬆尋找。|I help you discover games and tools.",
+              facts: ["探索|Discovery", "下載|Downloads"],
               url: "https://www.apple.com/tw/app-store/",
             },
           ],
-          zone: "North Orchard",
+          zone: "北側果園|North Orchard",
         },
         {
           q: 1,
           r: -2,
-          title: "Home",
+          title: "智慧家庭|Home",
           i: 1,
           items: [
             {
               id: "1-0",
               name: "HomePod mini 2",
               model: "mini",
-              desc: "I team up with speakers in other rooms to play music throughout your home.",
-              facts: ["Siri", "Multiroom"],
+              desc: "我能和其他揚聲器一起，把同一首歌送到不同房間。|I team up with speakers in other rooms to play music throughout your home.",
+              facts: ["Siri", "多室音訊|Multiroom"],
               url: "https://www.apple.com/tw/homepod-mini/",
             },
             {
               id: "1-1",
               name: "HomePod",
               model: "pod",
-              desc: "I fill your room with music and coordinate smart devices.",
-              facts: ["Gen 2", "Home hub"],
+              desc: "我能讓客廳充滿音樂，也能指揮家中的智慧裝置。|I fill your room with music and coordinate smart devices.",
+              facts: ["第 2 代|Gen 2", "家庭中樞|Home hub"],
               url: "https://www.apple.com/tw/homepod-2nd-generation/",
             },
             {
               id: "1-2",
               name: "Apple TV 4K",
               model: "tv",
-              desc: "I bring movies to your TV with HomePod sound.",
-              facts: ["4K", "Home cinema"],
+              desc: "接上電視後，我能和 HomePod 一起播放電影。|I bring movies to your TV with HomePod sound.",
+              facts: ["4K", "家庭劇院|Home cinema"],
               url: "https://www.apple.com/tw/apple-tv-4k/",
             },
             {
               id: "1-3",
-              name: "Home app",
+              name: "家庭 App|Home app",
               model: "home",
-              desc: "I put lighting, locks and climate controls together.",
-              facts: ["Lights", "Home keys"],
+              desc: "我把燈光、門鎖和室溫控制放在同一個地方。|I put lighting, locks and climate controls together.",
+              facts: ["燈光|Lights", "住家鑰匙|Home keys"],
               url: "https://www.apple.com/tw/home-app/",
             },
           ],
-          zone: "Café",
+          zone: "園區咖啡館|Café",
         },
         {
           q: 2,
           r: -2,
-          title: "Play",
+          title: "娛樂|Play",
           i: 2,
           items: [
             {
               id: "2-0",
               name: "Apple Music",
               model: "music",
-              desc: "I take playlists offline for your commute.",
-              facts: ["Spatial audio", "Offline"],
+              desc: "我讓你把歌單帶出門，離線也能聽。|I take playlists offline for your commute.",
+              facts: ["空間音訊|Spatial audio", "離線聆聽|Offline"],
               url: "https://www.apple.com/tw/apple-music/",
             },
             {
               id: "2-1",
               name: "Apple TV",
               model: "film",
-              desc: "I stream original series and films.",
-              facts: ["Series", "Films"],
+              desc: "我為喜歡追劇的你帶來原創影集和電影。|I stream original series and films.",
+              facts: ["影集|Series", "電影|Films"],
               url: "https://www.apple.com/tw/apple-tv/",
             },
             {
               id: "2-2",
               name: "Apple Arcade",
               model: "game",
-              desc: "I offer games without ad breaks.",
-              facts: ["0 ads", "0 in-app purchases"],
+              desc: "我的遊戲玩到一半不會插播廣告。|I offer games without ad breaks.",
+              facts: ["0 廣告|0 ads", "0 內購|0 in-app purchases"],
               url: "https://www.apple.com/tw/apple-arcade/",
             },
             {
               id: "2-3",
               name: "Apple Fitness+",
               model: "fitness",
-              desc: "I guide workouts and meditation.",
-              facts: ["Strength", "Meditation"],
+              desc: "我能帶你跟著教練運動，也能陪你靜下來冥想。|I guide workouts and meditation.",
+              facts: ["肌力|Strength", "冥想|Meditation"],
               url: "https://www.apple.com/tw/apple-fitness-plus/",
             },
             {
               id: "2-4",
               name: "Apple Books",
               model: "book",
-              desc: "I keep your reading progress on a portable bookshelf.",
-              facts: ["Reading", "Library"],
+              desc: "我把閱讀進度放進隨身書架。|I keep your reading progress on a portable bookshelf.",
+              facts: ["閱讀|Reading", "書庫|Library"],
               url: "https://www.apple.com/tw/apple-books/",
             },
             {
               id: "2-5",
-              name: "Apple Podcasts",
+              name: "Apple Podcast|Apple Podcasts",
               model: "mic",
-              desc: "I help you follow shows and discover new episodes.",
-              facts: ["Audio", "Video"],
+              desc: "我能讓你追蹤節目，依喜好發現下一集。|I help you follow shows and discover new episodes.",
+              facts: ["音訊|Audio", "影片|Video"],
               url: "https://www.apple.com/tw/apple-podcasts/",
             },
           ],
-          zone: "Steve Jobs Theater",
+          zone: "賈伯斯劇院|Steve Jobs Theater",
         },
         {
           q: -2,
           r: 0,
-          title: "Accessories",
+          title: "隨身配件|Accessories",
           i: 3,
           items: [
             {
               id: "3-0",
               name: "AirTag",
               model: "tag",
-              desc: "Attach me to your bag to locate it with Find My.",
-              facts: ["Find My", "Speaker"],
+              desc: "把我掛上背包，就能透過「尋找」查看它的位置。|Attach me to your bag to locate it with Find My.",
+              facts: ["尋找|Find My", "揚聲器|Speaker"],
               url: "https://www.apple.com/tw/airtag/",
             },
             {
               id: "3-1",
               name: "Apple Pencil Pro",
               model: "pencil",
-              desc: "Squeeze me to bring up drawing tools.",
-              facts: ["Barrel roll", "Squeeze"],
+              desc: "輕捏筆身，我就能叫出繪圖工具。|Squeeze me to bring up drawing tools.",
+              facts: ["側旋|Barrel roll", "輕捏|Squeeze"],
               url: "https://www.apple.com/tw/apple-pencil/",
             },
             {
               id: "3-2",
               name: "Apple Pencil (USB-C)",
               model: "pen",
-              desc: "I help you sketch and annotate documents on iPad.",
-              facts: ["USB-C", "Tilt"],
+              desc: "我能在 iPad 上做筆記、畫草圖和標記文件。|I help you sketch and annotate documents on iPad.",
+              facts: ["USB-C", "傾斜感應|Tilt"],
               url: "https://www.apple.com/tw/apple-pencil/",
             },
             {
               id: "3-3",
-              name: "Apple Pencil (2nd gen)",
+              name: "Apple Pencil (第 2 代)|Apple Pencil (2nd gen)",
               model: "pen",
-              desc: "Double-tap me to change drawing tools.",
-              facts: ["Gen 2", "Magnetic"],
+              desc: "點兩下筆身，我能切換繪圖工具。|Double-tap me to change drawing tools.",
+              facts: ["第 2 代|Gen 2", "磁吸|Magnetic"],
               url: "https://www.apple.com/tw/apple-pencil/",
             },
             {
               id: "3-4",
-              name: "Apple Pencil (1st gen)",
+              name: "Apple Pencil (第 1 代)|Apple Pencil (1st gen)",
               model: "pen",
-              desc: "I respond to changes in drawing pressure.",
-              facts: ["Gen 1", "Pressure"],
+              desc: "我會依下筆力道改變筆觸。|I respond to changes in drawing pressure.",
+              facts: ["第 1 代|Gen 1", "壓力感應|Pressure"],
               url: "https://www.apple.com/tw/apple-pencil/",
             },
             {
               id: "3-5",
-              name: "iPad keyboards",
+              name: "iPad 鍵盤|iPad keyboards",
               model: "keyboard",
-              desc: "I support long typing sessions and protect your tablet.",
-              facts: ["Typing", "Protection"],
+              desc: "我讓長篇打字更順手，收起來也能保護平板。|I support long typing sessions and protect your tablet.",
+              facts: ["打字|Typing", "保護|Protection"],
               url: "https://www.apple.com/tw/ipad-keyboards/",
             },
           ],
-          zone: "Trailhead",
+          zone: "步道入口|Trailhead",
         },
         {
           q: -1,
           r: -1,
-          title: "Desktops",
+          title: "Mac 桌機|Desktops",
           i: 4,
           items: [
             {
               id: "4-0",
               name: "iMac",
               model: "desktop",
-              desc: "I tuck the computer into a colorful display to save desk space.",
+              desc: "我把電腦放進彩色螢幕裡，讓書桌留出更多空間。|I tuck the computer into a colorful display to save desk space.",
               facts: ["24″", "4.5K"],
               url: "https://www.apple.com/tw/imac/",
             },
@@ -294,7 +306,7 @@
               id: "4-1",
               name: "Mac mini",
               model: "box",
-              desc: "I fit beneath a monitor with ports on both sides.",
+              desc: "我小到能放在螢幕下方，前後都可以接配件。|I fit beneath a monitor with ports on both sides.",
               facts: ["M6", "M5 Pro"],
               url: "https://www.apple.com/tw/mac-mini/",
             },
@@ -302,12 +314,12 @@
               id: "4-2",
               name: "Mac Studio",
               model: "studio",
-              desc: "I handle demanding studio projects with room for peripherals.",
+              desc: "我讓創作者在桌上處理大型專案，還能接上多種設備。|I handle demanding studio projects with room for peripherals.",
               facts: ["M5 Max", "M5 Ultra"],
               url: "https://www.apple.com/tw/mac-studio/",
             },
           ],
-          zone: "West Studio",
+          zone: "西側工作室|West Studio",
         },
         {
           q: 2,
@@ -319,7 +331,7 @@
               id: "5-0",
               name: "MacBook Neo",
               model: "laptop",
-              desc: "I bring a colorful aluminum design to your school bag.",
+              desc: "我把彩色鋁金屬機身和清晰螢幕裝進你的書包。|I bring a colorful aluminum design to your school bag.",
               facts: ["13″", "Liquid Retina"],
               url: "https://www.apple.com/tw/macbook-neo/",
             },
@@ -327,7 +339,7 @@
               id: "5-1",
               name: "MacBook Air",
               model: "laptop",
-              desc: "I travel lightly between libraries and cafés.",
+              desc: "我適合每天帶著走，在圖書館和咖啡館之間切換。|I travel lightly between libraries and cafés.",
               facts: ["13″", "15″"],
               url: "https://www.apple.com/tw/macbook-air/",
             },
@@ -335,32 +347,32 @@
               id: "5-2",
               name: "MacBook Pro",
               model: "laptop",
-              desc: "I take video editing and software development on the road.",
+              desc: "我讓剪輯師和開發者能帶著工作室出門。|I take video editing and software development on the road.",
               facts: ["14″", "16″"],
               url: "https://www.apple.com/tw/macbook-pro/",
             },
           ],
-          zone: "East Studio",
+          zone: "東側工作室|East Studio",
         },
         {
           q: 2,
           r: 0,
-          title: "Displays",
+          title: "視界|Displays",
           i: 6,
           items: [
             {
               id: "6-0",
               name: "Apple Vision Pro",
               model: "vision",
-              desc: "I place apps and movies in the space around you.",
-              facts: ["M5", "Dual Knit Band"],
+              desc: "我讓視窗和影片浮在你眼前的空間裡。|I place apps and movies in the space around you.",
+              facts: ["M5", "雙圈編織頭帶|Dual Knit Band"],
               url: "https://www.apple.com/tw/apple-vision-pro/",
             },
             {
               id: "6-1",
               name: "Studio Display",
               model: "monitor",
-              desc: "I keep you framed during video calls.",
+              desc: "我在視訊時協助你留在畫面中央。|I keep you framed during video calls.",
               facts: ["27″", "5K"],
               url: "https://www.apple.com/tw/studio-display/",
             },
@@ -368,12 +380,12 @@
               id: "6-2",
               name: "Studio Display XDR",
               model: "monitor",
-              desc: "I reveal detail in highlights and shadows for HDR editing.",
+              desc: "我能顯示明暗層次，讓你檢查 HDR 影片的細節。|I reveal detail in highlights and shadows for HDR editing.",
               facts: ["27″", "5K"],
               url: "https://www.apple.com/tw/studio-display-xdr/",
             },
           ],
-          zone: "Exhibition",
+          zone: "展示空間|Exhibition",
         },
         {
           q: -2,
@@ -385,28 +397,28 @@
               id: "7-0",
               name: "AirPods Max 2",
               model: "max",
-              desc: "My ear cushions surround you with music.",
-              facts: ["5 colors", "ANC"],
+              desc: "我的耳罩包覆雙耳，讓你專注聽見音樂細節。|My ear cushions surround you with music.",
+              facts: ["5 色|5 colors", "主動降噪|ANC"],
               url: "https://www.apple.com/tw/airpods-max/",
             },
             {
               id: "7-1",
               name: "AirPods 5",
               model: "buds",
-              desc: "I bring voice control and noise cancellation to your day.",
-              facts: ["Siri", "ANC"],
+              desc: "戴著我就能用語音呼叫 Siri，也能降低周圍噪音。|I bring voice control and noise cancellation to your day.",
+              facts: ["Siri", "降噪|ANC"],
               url: "https://www.apple.com/tw/airpods-5/",
             },
             {
               id: "7-2",
               name: "AirPods Pro 3",
               model: "probuds",
-              desc: "I track workout heart rate and reduce background noise.",
-              facts: ["Heart rate", "In-ear"],
+              desc: "我在運動時跟測心率，也能減少背景噪音。|I track workout heart rate and reduce background noise.",
+              facts: ["心率|Heart rate", "入耳式|In-ear"],
               url: "https://www.apple.com/tw/airpods-pro/",
             },
           ],
-          zone: "Woodland Walk",
+          zone: "林蔭步道|Woodland Walk",
         },
         {
           q: -2,
@@ -418,7 +430,7 @@
               id: "8-0",
               name: "iPhone Duo",
               model: "duo",
-              desc: "Unfold me for a wider view of your photos.",
+              desc: "打開我的摺疊螢幕，就有更大的空間看照片。|Unfold me for a wider view of your photos.",
               facts: ["A20 Pro", "48 MP"],
               url: "https://www.apple.com/tw/iphone-duo/",
             },
@@ -426,7 +438,7 @@
               id: "8-1",
               name: "iPhone 18 Pro",
               model: "camera",
-              desc: "My main camera lets you adjust the aperture.",
+              desc: "我的主相機能調整光圈，讓你控制進光量。|My main camera lets you adjust the aperture.",
               facts: ["48 MP", "A20 Pro"],
               url: "https://www.apple.com/tw/iphone-18-pro/",
             },
@@ -434,7 +446,7 @@
               id: "8-2",
               name: "iPhone 18 Pro Max",
               model: "camera",
-              desc: "My larger screen helps you review your shots.",
+              desc: "我用大螢幕讓你在拍攝後檢視更多細節。|My larger screen helps you review your shots.",
               facts: ["48 MP", "A20 Pro"],
               url: "https://www.apple.com/tw/iphone-18-pro/",
             },
@@ -442,7 +454,7 @@
               id: "8-3",
               name: "iPhone Air",
               model: "phone",
-              desc: "I pair a slim body with flexible selfie framing.",
+              desc: "我用輕薄機身陪你隨手拍，自拍時還能調整取景。|I pair a slim body with flexible selfie framing.",
               facts: ["A19 Pro", "Center Stage"],
               url: "https://www.apple.com/tw/iphone-air/",
             },
@@ -450,7 +462,7 @@
               id: "8-4",
               name: "iPhone 17",
               model: "phone",
-              desc: "I adapt my refresh rate to the action on screen.",
+              desc: "我的螢幕會依照畫面動態調整更新率。|I adapt my refresh rate to the action on screen.",
               facts: ["6.3″", "ProMotion"],
               url: "https://www.apple.com/tw/iphone-17/",
             },
@@ -458,7 +470,7 @@
               id: "8-5",
               name: "iPhone 17e",
               model: "phone",
-              desc: "I capture high-resolution photos with room for memories.",
+              desc: "我能拍下高解析照片，也有空間留住回憶。|I capture high-resolution photos with room for memories.",
               facts: ["48 MP", "256 GB"],
               url: "https://www.apple.com/tw/iphone-17e/",
             },
@@ -466,12 +478,12 @@
               id: "8-6",
               name: "iPhone 16",
               model: "phone",
-              desc: "I open the camera quickly with Camera Control.",
+              desc: "我讓你用相機控制快速開啟拍攝。|I open the camera quickly with Camera Control.",
               facts: ["A18", "48 MP"],
               url: "https://www.apple.com/tw/iphone-16/specs/",
             },
           ],
-          zone: "Visitor Center",
+          zone: "訪客中心|Visitor Center",
         },
         {
           q: 0,
@@ -483,7 +495,7 @@
               id: "9-0",
               name: "iPad Pro",
               model: "pad",
-              desc: "I turn from drawing canvas to editing desk.",
+              desc: "我能當畫布，也能成為影片剪輯台。|I turn from drawing canvas to editing desk.",
               facts: ["M5", "OLED"],
               url: "https://www.apple.com/tw/ipad-pro/",
             },
@@ -491,7 +503,7 @@
               id: "9-1",
               name: "iPad Air",
               model: "pad",
-              desc: "I support pencil sketches and typed reports.",
+              desc: "我能配合手寫筆畫圖，也能用鍵盤完成報告。|I support pencil sketches and typed reports.",
               facts: ["11″", "13″"],
               url: "https://www.apple.com/tw/ipad-air/",
             },
@@ -499,7 +511,7 @@
               id: "9-2",
               name: "iPad",
               model: "pad",
-              desc: "I join classes, take notes and make video calls.",
+              desc: "我能陪你上課、記錄重點和視訊聊天。|I join classes, take notes and make video calls.",
               facts: ["A16", "11″"],
               url: "https://www.apple.com/tw/ipad-11/",
             },
@@ -507,12 +519,12 @@
               id: "9-3",
               name: "iPad mini",
               model: "pad",
-              desc: "I fit a vivid screen in one hand.",
+              desc: "我把鮮明的畫面放進單手就能拿起的小機身。|I fit a vivid screen in one hand.",
               facts: ["8.5″", "A20 Pro"],
               url: "https://www.apple.com/tw/ipad-mini/",
             },
           ],
-          zone: "Plaza",
+          zone: "戶外廣場|Plaza",
         },
         {
           q: 1,
@@ -524,101 +536,101 @@
               id: "10-0",
               name: "Apple Watch Series 12",
               model: "watch",
-              desc: "I put daily activity and notifications on your wrist.",
-              facts: ["Activity", "Alerts"],
+              desc: "我把日常活動、體能訓練與通知帶到手腕上。|I put daily activity and notifications on your wrist.",
+              facts: ["活動紀錄|Activity", "通知|Alerts"],
               url: "https://www.apple.com/tw/apple-watch-series-12/",
             },
             {
               id: "10-1",
               name: "Apple Watch Ultra 4",
               model: "ultra",
-              desc: "I track your performance on long runs.",
-              facts: ["Running", "GPS"],
+              desc: "我能陪跑者走更遠，沿途記錄訓練表現。|I track your performance on long runs.",
+              facts: ["跑步|Running", "GPS"],
               url: "https://www.apple.com/tw/apple-watch-ultra-4/",
             },
             {
               id: "10-2",
               name: "Apple Watch SE 3",
               model: "watch",
-              desc: "I keep messages within reach during workouts.",
-              facts: ["Workouts", "Messages"],
+              desc: "我讓你運動時也能接收訊息。|I keep messages within reach during workouts.",
+              facts: ["運動|Workouts", "訊息|Messages"],
               url: "https://www.apple.com/tw/apple-watch-se-3/",
             },
             {
               id: "10-3",
               name: "Apple Watch Nike",
               model: "watch",
-              desc: "I pair athletic bands and faces for your run.",
-              facts: ["Bands", "Faces"],
+              desc: "我以運動錶帶和錶面陪你上跑道。|I pair athletic bands and faces for your run.",
+              facts: ["錶帶|Bands", "錶面|Faces"],
               url: "https://www.apple.com/tw/apple-watch-nike/",
             },
             {
               id: "10-4",
               name: "Apple Watch Hermès",
               model: "watch",
-              desc: "I pair distinctive straps with exclusive faces.",
+              desc: "我用不同材質的錶帶搭配專屬錶面。|I pair distinctive straps with exclusive faces.",
               facts: ["Series 12", "Ultra 4"],
               url: "https://www.apple.com/tw/apple-watch-hermes/",
             },
           ],
-          zone: "Fitness Center",
+          zone: "健身中心|Fitness Center",
         },
         {
           q: -1,
           r: 2,
-          title: "Studio",
+          title: "創作坊|Studio",
           i: 11,
           items: [
             {
               id: "11-0",
-              name: "Apple Creator Studio",
+              name: "Apple 創作坊|Apple Creator Studio",
               model: "star",
-              desc: "I bring video, music and image tools into one subscription.",
-              facts: ["Video", "Music"],
+              desc: "我把影片、音樂與影像創作工具集合到同一份訂閱。|I bring video, music and image tools into one subscription.",
+              facts: ["影片|Video", "音樂|Music"],
               url: "https://www.apple.com/tw/apple-creator-studio/",
             },
             {
               id: "11-1",
               name: "Final Cut Pro",
               model: "film",
-              desc: "I turn separate clips into a story.",
-              facts: ["Editing", "Color"],
+              desc: "我能把分散的拍攝片段剪成一段故事。|I turn separate clips into a story.",
+              facts: ["剪輯|Editing", "調色|Color"],
               url: "https://www.apple.com/tw/final-cut-pro/",
             },
             {
               id: "11-2",
               name: "Logic Pro",
               model: "music",
-              desc: "I record melodies and mix tracks.",
-              facts: ["Record", "Mix"],
+              desc: "我讓你把旋律錄下來，逐軌完成混音。|I record melodies and mix tracks.",
+              facts: ["錄音|Record", "混音|Mix"],
               url: "https://www.apple.com/tw/logic-pro/",
             },
             {
               id: "11-3",
               name: "Pixelmator Pro",
               model: "brush",
-              desc: "I retouch photos and combine layers.",
-              facts: ["Retouch", "Layers"],
+              desc: "我幫你修飾相片，用圖層組成新作品。|I retouch photos and combine layers.",
+              facts: ["修圖|Retouch", "圖層|Layers"],
               url: "https://www.apple.com/tw/pixelmator-pro/",
             },
           ],
-          zone: "Creative Lab",
+          zone: "創意教室|Creative Lab",
         },
       ],
       flows: [
-        [0, 8, "Photos"],
-        [1, 2, "Music"],
-        [3, 9, "Sketches"],
-        [4, 6, "Video"],
-        [5, 11, "Projects"],
-        [7, 8, "Sound"],
-        [8, 10, "Messages"],
-        [9, 11, "Art"],
+        [0, 8, "照片|Photos"],
+        [1, 2, "音樂|Music"],
+        [3, 9, "手稿|Sketches"],
+        [4, 6, "畫面|Video"],
+        [5, 11, "專案|Projects"],
+        [7, 8, "聲音|Sound"],
+        [8, 10, "訊息|Messages"],
+        [9, 11, "插畫|Art"],
       ].map(([a, b, c], i) => ({
         a,
         b,
         c: tr(c),
-        grade: tr("Island tour"),
+        grade: tr("跨島導覽|Island tour"),
         level: ["thematic", "official", "pending"][i % 3],
       })),
       dayCycle: [
@@ -693,8 +705,7 @@
         center = V(0, 0.65, 1.05),
         motion = matchMedia("(prefers-reduced-motion: reduce)");
       if (en)
-        $("load").innerHTML =
-          "<strong>APPLE PARK</strong>Building the campus…";
+        $("load").innerHTML = "<strong>APPLE PARK</strong>Building the campus…";
       let dirty = true,
         time = 0,
         min = 600,
@@ -1640,23 +1651,23 @@ gl_FragColor=vec4(c,1.);
         circle = "①②③④⑤⑥⑦",
         route = (f) => I[f.a].title + " → " + I[f.b].title,
         levels = {
-          official: tr("Pairing"),
-          thematic: tr("Related"),
-          pending: tr("Pending"),
+          official: tr("可搭配|Pairing"),
+          thematic: tr("主題相關|Related"),
+          pending: tr("待確認|Pending"),
         };
       div(
         "brand",
         '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 80"><rect width="80" height="80" rx="23" fill="#c7ebed"/><ellipse cx="40" cy="53" rx="39" ry="23" fill="#82bb64"/><ellipse cx="40" cy="43" rx="30" ry="17" fill="none" stroke="#296573" stroke-width="12"/><ellipse cx="40" cy="39" rx="30" ry="17" fill="none" stroke="white" stroke-width="12"/><ellipse cx="40" cy="35" rx="30" ry="17" fill="none" stroke="#345b71" stroke-width="7"/><ellipse cx="40" cy="35" rx="30" ry="17" fill="none" stroke="#96c7db" stroke-width="5" stroke-dasharray="5 2"/><ellipse cx="40" cy="37" rx="18" ry="8" fill="#89bf62"/><ellipse cx="40" cy="39" rx="9" ry="4" fill="#58bdc8"/><g fill="#388561"><circle cx="15" cy="55" r="7"/><circle cx="64" cy="58" r="8"/><circle cx="26" cy="63" r="5"/></g><circle fill="#ffca58" cx="61" cy="10" r="6"/></svg><div><small>APPLE PARK · ' +
-          tr("3D TOUR") +
+          tr("政策島|3D TOUR") +
           "</small><strong>" +
-          tr("Campus Explorer") +
+          tr("園區漫遊|Campus Explorer") +
           "</strong></div>",
       );
       div(
         "nav",
-        btn("⌖ Map", "all") +
-          btn("☰ List", "list") +
-          btn("? Help", "help"),
+        btn("⌖ 全景|⌖ Map", "all") +
+          btn("☰ 清單|☰ List", "list") +
+          btn("? 說明|? Help", "help"),
       );
       let card = div("card", ""),
         side = div("side", ""),
@@ -1664,23 +1675,23 @@ gl_FragColor=vec4(c,1.);
         legend = div(
           "legend",
           tr(
-            "━━ Pairing　┄┄ Related　··· Pending",
+            "━━ 可搭配　┄┄ 主題相關　··· 待確認|━━ Pairing　┄┄ Related　··· Pending",
           ),
         ),
         hud = div(
           "hud",
           "<div id=clock></div>" +
             [
-              "◒ Dawn",
-              "☀ Noon",
-              "◓ Dusk",
-              "☾ Night",
-              "♙ Names",
-              "♧ Cargo",
-              "⌁ Links",
-              "Ⅱ Pause",
-              "⊞ Bird’s-eye",
-              "≡ Log",
+              "◒ 清晨|Dawn",
+              "☀ 白天|Noon",
+              "◓ 黃昏|Dusk",
+              "☾ 夜晚|Night",
+              "♙ 名牌|Names",
+              "♧ 搬運|Cargo",
+              "⌁ 協作線|Links",
+              "Ⅱ 暫停|Pause",
+              "⊞ 鳥瞰|Aerial",
+              "≡ 日誌|Log",
             ]
               .map((x, i) =>
                 btn("<i>" + x[0] + "</i>" + tr(x.slice(2)), "h" + i),
@@ -1765,12 +1776,12 @@ gl_FragColor=vec4(c,1.);
         if (mobile()) clear();
         panel(
           side,
-          tr("Explore"),
+          tr("探索群島|Explore"),
           '<input id=query placeholder="' +
-            tr("Search areas and products") +
+            tr("搜尋區域或產品|Search areas and products") +
             '">' +
-            btn("Products", "topics") +
-            btn("Links", "links") +
+            btn("產品系列|Products", "topics") +
+            btn("協作關係|Links", "links") +
             "<div id=results></div>",
         );
         function search() {
@@ -1805,12 +1816,12 @@ gl_FragColor=vec4(c,1.);
                         " · " +
                         s.title +
                         "</summary>" +
-                        row(tr("Explore this area") + " ↗", s) +
+                        row(tr("前往島嶼|Explore this area") + " ↗", s) +
                         items +
                         "</details>"
                     : "";
                 })
-            ).join("") || tr("No matches");
+            ).join("") || tr("沒有符合結果|No matches");
         }
         $("query").oninput = search;
         $("topics").onclick = () => {
@@ -1838,14 +1849,14 @@ gl_FragColor=vec4(c,1.);
         side.hidden = true;
         panel(
           card,
-          tr("Explore Apple Park"),
+          tr("探索 Apple Park|Explore Apple Park"),
           tr(
-            "<p>① Drag to orbit and scroll to zoom. On touch screens pan with one finger and rotate or pinch with two.</p><p>② Select a campus area, then choose a product to meet it.</p><p>③ Turn on Links to see how products work together.</p>",
+            "<p>① 拖曳旋轉、滾輪縮放。手機用一指平移，雙指旋轉或縮放。</p><p>② 點島名看產品系列，再點名牌閱讀自我介紹。</p><p>③ 打開協作線，跟著產品探索搭配情境。</p>|<p>① Drag to orbit and scroll to zoom. On touch screens pan with one finger and rotate or pinch with two.</p><p>② Select a campus area, then choose a product to meet it.</p><p>③ Turn on links to follow product pairings.</p>",
           ) +
-            btn("Visitor stats", "stats") +
+            btn("參訪紀錄|Visitor stats", "stats") +
             "<p>" +
             tr(
-              "Select the ring to browse all 12 areas. This unofficial tour uses an imaginary layout.",
+              "非官方示意導覽 · 點中央主樓查看區域對照。位置與產品分區為創作設定。|Illustrative map and pairings. Select the ring for the campus directory.",
             ) +
             "</p>",
         );
@@ -1903,7 +1914,7 @@ gl_FragColor=vec4(c,1.);
             card,
             "Apple Park",
             "<small>" +
-              tr("CAMPUS DIRECTORY") +
+              tr("園區導覽 · 示意配置|CAMPUS DIRECTORY · CONCEPT") +
               "</small>" +
               I.map((x) =>
                 row(pad(x.i + 1) + "　" + x.zone + " · " + x.title, x),
@@ -1929,7 +1940,7 @@ gl_FragColor=vec4(c,1.);
               "</small><p>" +
               f.grade +
               " · " +
-              tr("Carrying") +
+              tr("搬運|Carrying") +
               " " +
               f.c +
               "</p>" +
@@ -1952,9 +1963,9 @@ gl_FragColor=vec4(c,1.);
             card,
             o.name,
             '<canvas width=160 height=160 style="transform:scaleY(-1)" id=thumb></canvas><p>' +
-              tr("I’m ") +
+              tr("我是 |I’m ") +
               o.name +
-              tr(". ") +
+              tr("。|. ") +
               o.desc +
               "</p>" +
               o.facts
@@ -1968,7 +1979,7 @@ gl_FragColor=vec4(c,1.);
               '<p><a target="_blank" rel="noopener" href="' +
               o.url +
               '">' +
-              tr("Apple Taiwan (Chinese) ↗") +
+              tr("Apple 台灣產品頁 ↗|Apple Taiwan (Chinese) ↗") +
               "</a></p>" +
               row("← " + s.title, s),
           );
@@ -1979,14 +1990,14 @@ gl_FragColor=vec4(c,1.);
           card,
           "<em>" + pad(s.i + 1) + "</em> " + s.zone + " · " + s.title,
           "<p>" +
-            tr("I’m ") +
+            tr("我是 |I’m ") +
             s.items[0].name +
-            tr(". ") +
+            tr("。|. ") +
             s.items[0].desc +
             "</p>" +
             s.items.map((x, i) => row(circle[i] + "　" + x.name, x)).join("") +
             "<p>" +
-            tr("Pairings") +
+            tr("跨島搭配|Pairings") +
             "</p>" +
             related(s)
               .map((f) => row(route(f), f, "chip"))
@@ -2152,7 +2163,7 @@ gl_FragColor=vec4(c,1.);
             "　" +
             w.flow.grade +
             " · " +
-            [tr("Depart"), tr("Arrive"), tr("Handoff")][i] +
+            [tr("出發|Depart"), tr("到站|Arrive"), tr("交接|Handoff")][i] +
             " " +
             w.flow.c +
             " · " +
@@ -2165,9 +2176,9 @@ gl_FragColor=vec4(c,1.);
         panel(
           log,
           '<span style="color:#418855">● LIVE</span> ' +
-            tr("Campus log"),
+            tr("城市日誌|Campus log"),
           '<select id=filter><option value="">' +
-            tr("All links") +
+            tr("全部路線|All links") +
             "</option>" +
             F.map(
               (f, i) => '<option value="' + i + '">' + route(f) + "</option>",
@@ -2186,7 +2197,7 @@ gl_FragColor=vec4(c,1.);
                 .filter((x) => !filter || x.f === F[filter])
                 .slice(0, 18)
                 .map((x) => "<p>" + x.str + "</p>")
-                .join("") || tr("Waiting for arrivals…");
+                .join("") || tr("等待下一班…|Waiting for arrivals…");
         };
         feed();
         log.querySelector(".close").onclick = () => {
@@ -2255,7 +2266,7 @@ gl_FragColor=vec4(c,1.);
               badge: new T.Sprite(badge),
             };
           w.nameTag = label(product.name, V(), product, "product");
-          w.bubble = label(tr("Carrying ") + f.c, V(), w);
+          w.bubble = label(tr("正在搬 |Carrying ") + f.c, V(), w);
           S.add(w.badge);
           people.push(w);
         }
@@ -2513,7 +2524,7 @@ gl_FragColor=vec4(c,1.);
 #hud:not(.open){display:none}#side,#card,#log{top:auto;bottom:0;left:0;width:100%;height:52dvh;max-height:100dvh;border-radius:24px 24px 0 0;padding:0 20px 32px}#card{height:34dvh}
 .handle{display:block;position:sticky;top:0;height:26px;touch-action:none;background:linear-gradient(#bbb6ae,#bbb6ae) center/48px 5px no-repeat}
 .tag{font-size:10px;padding:4px 6px;min-height:22px}.pin{font-size:11px}#legend{bottom:36dvh}
-}</style><button id=toggle data-en="◷ Time">◷ Time</button>`,
+}</style><button id=toggle data-en="◷ Time">◷ 時間</button>`,
       );
       if (en) $("toggle").textContent = $("toggle").dataset.en;
       $("toggle").onclick = () => (
@@ -2547,6 +2558,7 @@ gl_FragColor=vec4(c,1.);
           $("brand"),
           $("nav"),
           $("toggle"),
+          $("language"),
           legend,
         ]
           .map((d) => d.getBoundingClientRect())
@@ -2622,9 +2634,9 @@ gl_FragColor=vec4(c,1.);
         }
       }
       try {
-        if (!localStorage.appleTourEnglishSeen) {
+        if (!localStorage.appleSeen) {
           help();
-          localStorage.appleTourEnglishSeen = 1;
+          localStorage.appleSeen = 1;
         }
       } catch {
         help();
@@ -2632,11 +2644,11 @@ gl_FragColor=vec4(c,1.);
       let api = "/api/visits",
         tracking = false;
       stats = async () => {
-        panel(card, tr("Visits"), "<div id=report>…</div>");
+        panel(card, tr("參訪紀錄|Visits"), "<div id=report>…</div>");
         let report = $("report");
         if (!tracking) {
           report.textContent = tr(
-            "Visitor tracking is not enabled.",
+            "參訪統計尚未啟用。|Visitor tracking is not enabled.",
           );
           return;
         }
@@ -2646,13 +2658,13 @@ gl_FragColor=vec4(c,1.);
           if (!r.ok) throw Error();
           report.innerHTML =
             "<small>" +
-            tr("VISITS · BROWSERS · AVG SEC") +
+            tr("總造訪 · 不重複瀏覽器 · 平均秒數|VISITS · BROWSERS · AVG SEC") +
             "</small>" +
             data.total
               .map((x) => "<span class=num><b>" + Number(x) + "</b></span>")
               .join("") +
             "<p>" +
-            tr("Taipei · Visits / Unique / Sec") +
+            tr("台北日期　造訪 / 不重複 / 秒|Taipei · Visits / Unique / Sec") +
             "</p>" +
             data.days
               .map(
@@ -2661,7 +2673,7 @@ gl_FragColor=vec4(c,1.);
               .join("");
         } catch {
           report.textContent = tr(
-            "Visitor tracking is not enabled.",
+            "參訪統計尚未啟用。|Visitor tracking is not enabled.",
           );
         }
       };
@@ -2705,6 +2717,86 @@ gl_FragColor=vec4(c,1.);
         document.addEventListener("visibilitychange", ping);
         addEventListener("pagehide", ping);
       }
+      div(
+        "language",
+        `<style>
+#language{position:fixed;top:22px;right:22px;display:flex;gap:3px;align-items:center;padding:4px;background:#fffcf4f5;box-shadow:0 4px 16px #40281021;border:1px solid #fff;border-radius:24px;z-index:6;backdrop-filter:blur(16px)}
+#language button{min-width:50px;min-height:40px;padding:6px 12px;font-size:14px;border-radius:20px}
+#language button[aria-pressed=true]{background:#214c49;color:white;cursor:default}
+@media(min-width:801px){#side,#log{top:85px;max-height:calc(100dvh - 210px)}}
+@media(max-width:800px){#language{right:12px;top:14px;padding:2px}#language button{min-width:41px;padding:6px 8px;font-size:13px}#toggle{top:75px}#hud{top:126px;max-height:calc(100dvh - 142px)}#brand{max-width:calc(100vw - 128px);gap:6px;padding:8px}#brand small{font-size:9px;letter-spacing:1px}#brand strong{font-size:clamp(13px,4.2vw,18px)}}
+@media(max-width:355px){#brand svg{width:26px;height:26px}#brand small{letter-spacing:0}}
+</style><button lang="zh-Hant" aria-label="繁體中文" aria-pressed="${!en}">中文</button><button lang="en" aria-label="English" aria-pressed="${en}">EN</button>`,
+      );
+      const switcher = $("language");
+      switcher.setAttribute("role", "group");
+      switcher.setAttribute("aria-label", tr("切換語言|Language"));
+      const stateKey = "applePark.switch";
+      switcher.onclick = (e) => {
+        if (
+          !e.target.matches("button") ||
+          e.target.getAttribute("aria-pressed") === "true"
+        )
+          return;
+        const next = new URL(location.href);
+        next.searchParams.set("lang", e.target.lang === "en" ? "en" : "zh");
+        const selection = chosen?.id ?? chosen?.i ?? null;
+        const view = card.hidden
+          ? ""
+          : card.querySelector("#report")
+            ? "stats"
+            : card.querySelector("#stats")
+              ? "help"
+              : chosen
+                ? "product"
+                : "park";
+        try {
+          sessionStorage.setItem(
+            stateKey,
+            JSON.stringify({
+              url: next.href,
+              selection,
+              view,
+              links: F.indexOf(chosen?.flow || chosen),
+              tab,
+              list: !side.hidden,
+              flags,
+              min,
+              position: K.position.toArray(),
+              target: O.target.toArray(),
+            }),
+          );
+        } catch {}
+        location.assign(next.href);
+      };
+      try {
+        const saved = JSON.parse(sessionStorage.getItem(stateKey));
+        sessionStorage.removeItem(stateKey);
+        if (saved?.url === location.href) {
+          clear();
+          min = saved.min;
+          tab = saved.tab;
+          if (saved.view === "park") pick(park);
+          if (saved.view === "help") help();
+          if (saved.view === "stats") stats();
+          if (saved.view === "product")
+            pick(
+              F[saved.links] ||
+                I[saved.selection] ||
+                I.flatMap((s) => s.items).find((x) => x.id === saved.selection),
+            );
+          if (saved.list) listing();
+          flags = saved.flags;
+          paused = flags[3];
+          if (flags[5]) showLog();
+          flight = null;
+          O.minPolarAngle = flags[4] ? 0 : (25 * P) / 180;
+          K.position.fromArray(saved.position);
+          O.target.fromArray(saved.target);
+          K.lookAt(O.target);
+          dirty = true;
+        }
+      } catch {}
       motion.onchange = () => (dirty = true);
       let prev = 0;
       function frame(now) {
@@ -2731,7 +2823,10 @@ gl_FragColor=vec4(c,1.);
       frame(0);
       $("load").remove();
     } catch (e) {
-      $("load").textContent = "Unable to load WebGL or the Three.js CDN · " + e.message;
+      $("load").textContent =
+        tr(
+          "WebGL / CDN 初始化失敗 · |Unable to load WebGL or the Three.js CDN · ",
+        ) + e.message;
       console.error(e);
     }
   </script>
